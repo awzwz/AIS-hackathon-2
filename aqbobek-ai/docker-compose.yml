@@ -1,0 +1,142 @@
+networks:
+  aqbobek-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  chromadb_data:
+  redis_data:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aqbobek-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aqbobek}
+      POSTGRES_USER: ${POSTGRES_USER:-aqbobek}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aqbobek_secret}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aqbobek-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aqbobek}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: aqbobek-redis
+    volumes:
+      - redis_data:/data
+    networks:
+      - aqbobek-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: aqbobek-chromadb
+    volumes:
+      - chromadb_data:/chroma/chroma
+    networks:
+      - aqbobek-network
+    environment:
+      CHROMA_SERVER_HOST: 0.0.0.0
+
+  backend:
+    build: ./services/backend
+    container_name: aqbobek-backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aqbobek}:${POSTGRES_PASSWORD:-aqbobek_secret}@postgres:5432/${POSTGRES_DB:-aqbobek}
+      REDIS_URL: redis://redis:6379
+      CHROMADB_HOST: chromadb
+      CHROMADB_PORT: 8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      NLP_SERVICE_URL: http://nlp-service:8002
+      BOT_SERVICE_URL: http://bot-service:8001
+      SECRET_KEY: ${SECRET_KEY:-supersecretkey}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      chromadb:
+        condition: service_started
+    networks:
+      - aqbobek-network
+    volumes:
+      - ./data:/app/data:delegated
+    restart: unless-stopped
+
+  nlp-service:
+    build: ./services/nlp-service
+    container_name: aqbobek-nlp
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      REDIS_URL: redis://redis:6379
+      CHROMADB_HOST: chromadb
+      CHROMADB_PORT: 8000
+    depends_on:
+      redis:
+        condition: service_healthy
+      chromadb:
+        condition: service_started
+    volumes:
+      - ./data:/app/data:delegated
+    networks:
+      - aqbobek-network
+    restart: unless-stopped
+
+  bot-service:
+    build: ./services/bot-service
+    container_name: aqbobek-bot
+    environment:
+      GREEN_API_INSTANCE: ${GREEN_API_INSTANCE}
+      GREEN_API_TOKEN: ${GREEN_API_TOKEN}
+      GREEN_API_URL: ${GREEN_API_URL:-https://api.green-api.com}
+      WHATSAPP_GROUP_ID: ${WHATSAPP_GROUP_ID:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      DIRECTOR_TELEGRAM_ID: ${DIRECTOR_TELEGRAM_ID}
+      STOLOVAYA_TELEGRAM_ID: ${STOLOVAYA_TELEGRAM_ID:-}
+      BACKEND_URL: http://backend:8000
+      NLP_SERVICE_URL: http://nlp-service:8002
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aqbobek}:${POSTGRES_PASSWORD:-aqbobek_secret}@postgres:5432/${POSTGRES_DB:-aqbobek}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nlp-service:
+        condition: service_started
+    networks:
+      - aqbobek-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./services/frontend
+    container_name: aqbobek-frontend
+    networks:
+      - aqbobek-network
+
+  nginx:
+    build: ./nginx
+    image: aqbobek-nginx:local
+    container_name: aqbobek-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - backend
+      - frontend
+      - bot-service
+    networks:
+      - aqbobek-network
+    restart: unless-stopped

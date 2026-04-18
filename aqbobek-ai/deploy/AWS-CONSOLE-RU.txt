@@ -1,0 +1,67 @@
+Aqbobek AI — создать сервер в AWS через веб-консоль (без Terraform)
+
+Подготовка
+---------
+1. Аккаунт AWS: https://console.aws.amazon.com (или https://eu-central-1.console.aws.amazon.com для региона Франкфурт — близко к РК).
+2. Регион в правом верхнем углу выберите один раз и дальше везде работайте в нём (например eu-central-1).
+
+Шаг A — ключ SSH (один раз на регион)
+---------------------------------------
+1. EC2 → слева «Key Pairs» (Пары ключей) → Create key pair.
+2. Имя: например aqbobek-ec2, тип RSA или ED25519, формат .pem → Create.
+3. Файл .pem скачается — сохраните в ~/.ssh/ и права: chmod 400 ~/.ssh/aqbobek-ec2.pem
+
+Шаг B — группа безопасности (файрвол)
+---------------------------------------
+1. EC2 → Security Groups → Create security group.
+2. Имя: aqbobek-sg, VPC: default.
+3. Inbound rules — добавить:
+   • SSH (22)   → Source: «My IP» (или вручную ВАШ_IP/32) — не открывайте 22 на весь интернет без нужды.
+   • HTTP (80)  → Source: 0.0.0.0/0
+   • HTTPS (443)→ Source: 0.0.0.0/0
+4. Create.
+
+Шаг C — запуск EC2
+-------------------
+1. EC2 → Launch instance.
+2. Имя: aqbobek-ai
+3. AMI: Ubuntu Server 22.04 LTS (HVM), 64-bit (x86).
+4. Instance type: t3.small (или t3.micro для теста, но для Docker+Chroma лучше t3.small).
+5. Key pair: выберите aqbobek-ec2.
+6. Network: VPC default; Auto-assign public IP: Enable.
+7. Firewall: выберите существующую группу aqbobek-sg.
+8. Storage: 30 GiB gp3.
+9. Advanced details → User data (опционально): можно вставить содержимое deploy/ec2-install-docker.sh чтобы Docker поставился при первом старте.
+10. Launch instance.
+
+Шаг D — Elastic IP (стабильный IP для Green API)
+-------------------------------------------------
+1. EC2 → Elastic IPs → Allocate Elastic IP address → Allocate.
+2. Выберите новый EIP → Actions → Associate Elastic IP address → Instance: ваш aqbobek-ai → Associate.
+
+Шаг E — подключение и деплой приложения
+----------------------------------------
+1. На странице инстанса скопируйте «Public IPv4 address» (это уже EIP).
+2. С Mac:
+   ssh -i ~/.ssh/aqbobek-ec2.pem ubuntu@ВАШ_EIP
+3. Если Docker не ставили через User data:
+   sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/...)" 
+   проще: скопируйте репозиторий и выполните на сервере:
+   sudo bash deploy/ec2-install-docker.sh
+4. С Mac в папке проекта:
+   rsync -avz -e "ssh -i ~/.ssh/aqbobek-ec2.pem" \
+     --exclude '.git' --exclude 'node_modules' --exclude '__pycache__' \
+     ./ ubuntu@ВАШ_EIP:~/aqbobek-ai/
+5. На сервере: cd ~/aqbobek-ai, настройте .env, затем:
+   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+
+Шаг F — Green API
+-----------------
+В кабинете Green API в Webhook URL укажите:
+  http://ВАШ_EIP/webhook/whatsapp
+Если Green требует только HTTPS — используйте домен + certbot или временно ngrok.
+
+Учёт лимитов и денег
+--------------------
+• Free tier не покрывает t3.small круглый год полностью — смотрите Billing → Cost Explorer.
+• Остановите/удалите инстанс и освободите EIP, когда демо не нужно (за неиспользуемый EIP AWS может брать плату).

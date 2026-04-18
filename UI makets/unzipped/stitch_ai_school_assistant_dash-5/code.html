@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI-Завуч - Расписание</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#8c88fd",
+                        "on-background": "#05345c",
+                        "on-primary-fixed-variant": "#14007b",
+                        "tertiary-fixed-dim": "#58e7ab",
+                        "inverse-on-surface": "#8e9eb7",
+                        "tertiary": "#006d4a",
+                        "error-container": "#f97386",
+                        "on-secondary": "#f7f9ff",
+                        "on-error": "#fff7f7",
+                        "primary-container": "#8c88fd",
+                        "tertiary-dim": "#005f40",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed-dim": "#7f7bef",
+                        "inverse-primary": "#8c88fd",
+                        "error": "#a8364b",
+                        "surface-dim": "#c4dcff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#506076",
+                        "surface-variant": "#d2e4ff",
+                        "surface": "#f8f9ff",
+                        "outline-variant": "#91b4e4",
+                        "on-tertiary-fixed": "#00452d",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#5450c1",
+                        "on-primary-fixed": "#000000",
+                        "on-secondary-fixed": "#314055",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "surface-container-highest": "#d2e4ff",
+                        "on-surface-variant": "#3d618c",
+                        "on-tertiary-container": "#005a3c",
+                        "error-dim": "#6b0221",
+                        "on-error-container": "#6e0523",
+                        "on-primary-container": "#0c005c",
+                        "on-tertiary": "#e6ffee",
+                        "secondary-dim": "#44546a",
+                        "background": "#f8f9ff",
+                        "secondary-fixed": "#d3e4fe",
+                        "tertiary-fixed": "#69f6b8",
+                        "secondary-container": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-surface": "#05345c",
+                        "outline": "#5a7da9",
+                        "tertiary-container": "#69f6b8",
+                        "on-tertiary-fixed-variant": "#006544",
+                        "on-primary": "#fbf7ff",
+                        "inverse-surface": "#000f21",
+                        "primary-dim": "#4843b4",
+                        "primary": "#5450c1",
+                        "on-secondary-container": "#435368"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 fixed left-0 top-0 z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-[24px_0_40px_-12px_rgba(5,52,92,0.06)] flex flex-col py-8 px-6 space-y-2 hidden md:flex border-r border-outline-variant/15">
+<div class="flex items-center space-x-3 mb-10 px-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-on-primary font-bold shadow-sm">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<h1 class="text-2xl font-black tracking-tighter text-[#05345c] dark:text-white">AI-Завуч</h1>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mt-1">Administrative Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Дашборд</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span>Посещаемость</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+<span>Задачи</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-white/90 dark:bg-slate-800/90 text-[#5450c1] dark:text-[#8c88fd] shadow-[0_4px_12px_rgba(5,52,92,0.04)] font-bold scale-[1.02] transition-transform font-inter tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span>Расписание</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>AI-Помощник</span>
+</a>
+<div class="pt-8 pb-2">
+<p class="px-4 text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-bold">СИСТЕМА</p>
+</div>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+<span>Профиль</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Настройки</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span>Поддержка</span>
+</a>
+</nav>
+<div class="mt-auto bg-surface-container-high dark:bg-slate-800 rounded-xl p-4 flex items-center justify-between border border-outline-variant/20 shadow-sm">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary-fixed font-bold text-xs">
+                    AO
+                </div>
+<div>
+<p class="text-xs font-bold text-on-surface dark:text-white">Admin</p>
+<p class="text-[10px] text-on-surface-variant dark:text-slate-400">Review Needed</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col md:ml-72 h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-[#f8f9ff]/90 dark:bg-slate-950/90 backdrop-blur-md flex justify-between items-center px-12 py-6 border-b border-surface-container-highest/50 shadow-sm">
+<div class="flex items-center md:hidden">
+<h1 class="text-2xl font-black tracking-tighter text-[#05345c] dark:text-white">AI-Завуч</h1>
+</div>
+<div class="hidden md:flex items-center bg-surface-container-lowest rounded-full px-4 py-2 border border-outline-variant/15 w-96 shadow-[0_4px_12px_rgba(5,52,92,0.03)] focus-within:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface w-full placeholder:text-on-surface-variant/70" placeholder="Поиск расписания, учителей, кабинетов..." type="text"/>
+</div>
+<div class="flex items-center space-x-2">
+<button class="text-[#3d618c] dark:text-slate-400 hover:bg-[#eff4ff] dark:hover:bg-slate-900 rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-[#3d618c] dark:text-slate-400 hover:bg-[#eff4ff] dark:hover:bg-slate-900 rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="ml-4 h-9 w-9 rounded-full bg-surface-container-high overflow-hidden border-2 border-surface-container-lowest shadow-sm">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="close up professional headshot of a mature female school administrator with glasses smiling warmly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkpkBv1peAigdmQ-9XrtYvBdP3B-b3az0KacgegDnhMyXcQX2wmp9Oz0mSdeTV6zISUMO70fmSbh05cnupnLGlfJYEyT-nTv01ZbVvURh7PAY0nSy2RUKM9GnGBH7qwTRWvZ4bp_tnpXUQ454QtRqGfoCq4POSarS_H_haYn0PlIrO0qUQkX-l6PL2ZsYDAX9O-YGpSPMRv6IRNfatETNOtNI3t3Y5i9RvoSZ2gK99dV3aH-Ep5K25mPRujfoKSTzrRAJlI5JYQpVG"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 overflow-y-auto p-8 lg:p-12">
+<!-- Header & Tabs -->
+<div class="mb-10">
+<h2 class="text-4xl font-bold tracking-tight text-on-surface mb-2">Основное расписание</h2>
+<p class="text-sm font-medium text-on-surface-variant uppercase tracking-widest">Учебный год 2023-2024</p>
+<div class="mt-8 flex space-x-6 border-b border-surface-container-highest/50 pb-px">
+<button class="text-primary font-bold border-b-2 border-primary pb-3 px-1 text-sm tracking-tight">Сегодня</button>
+<button class="text-on-surface-variant hover:text-on-surface font-medium pb-3 px-1 text-sm tracking-tight transition-colors">По классам</button>
+<button class="text-on-surface-variant hover:text-on-surface font-medium pb-3 px-1 text-sm tracking-tight transition-colors flex items-center space-x-1">
+<span>Замены</span>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-1">2</span>
+</button>
+</div>
+</div>
+<!-- Tab Content: Today (Grid Layout) -->
+<div class="space-y-12">
+<!-- Lesson Block 1 -->
+<section>
+<div class="flex items-center space-x-4 mb-6">
+<div class="bg-surface-container-high text-on-surface font-bold w-12 h-12 rounded-xl flex items-center justify-center text-xl shadow-sm">1</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Первый урок</h3>
+<p class="text-xs font-medium text-on-surface-variant">08:30 - 09:15</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Normal Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_8px_24px_-8px_rgba(5,52,92,0.04)] border border-outline-variant/15 flex flex-col justify-between h-40 hover:shadow-[0_12px_32px_-8px_rgba(5,52,92,0.08)] transition-shadow">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container text-on-surface font-bold text-sm px-2.5 py-1 rounded-lg">10А</span>
+<span class="text-on-surface-variant text-xs font-medium flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">meeting_room</span> 302</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Высшая математика</h4>
+<p class="text-sm text-on-surface-variant mt-1 flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1.5">person</span>
+                                    Д-р Е. Шмидт
+                                </p>
+</div>
+</div>
+<!-- Substitute Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_8px_24px_-8px_rgba(5,52,92,0.04)] border-l-4 border-l-[#f59e0b] border-t border-r border-b border-outline-variant/15 flex flex-col justify-between h-40 relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-[#fef3c7] text-[#92400e] text-[10px] font-bold px-2 py-1 rounded-bl-lg">ЗАМЕНА</div>
+<div class="flex justify-between items-start">
+<span class="bg-surface-container text-on-surface font-bold text-sm px-2.5 py-1 rounded-lg">8Б</span>
+<span class="text-on-surface-variant text-xs font-medium flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">meeting_room</span> 104</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Всемирная история</h4>
+<p class="text-sm text-[#92400e] mt-1 flex items-center font-medium bg-[#fef3c7] inline-flex px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[16px] mr-1.5">swap_horiz</span>
+                                    М. Дэвис (вместо К. Ли)
+                                </p>
+</div>
+</div>
+<!-- Cancelled Card -->
+<div class="bg-error-container/10 rounded-xl p-5 shadow-[0_8px_24px_-8px_rgba(5,52,92,0.04)] border border-error-container/30 flex flex-col justify-between h-40 opacity-75">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container text-on-surface font-bold text-sm px-2.5 py-1 rounded-lg">11В</span>
+<span class="text-error text-xs font-bold flex items-center uppercase"><span class="material-symbols-outlined text-[14px] mr-1">cancel</span> Отменен</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface line-through decoration-error/50">Физкультура</h4>
+<p class="text-sm text-error-dim mt-1 flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1.5">person_off</span>
+                                    Тренер Т. Джексон
+                                </p>
+</div>
+</div>
+<!-- Normal Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_8px_24px_-8px_rgba(5,52,92,0.04)] border border-outline-variant/15 flex flex-col justify-between h-40 hover:shadow-[0_12px_32px_-8px_rgba(5,52,92,0.08)] transition-shadow">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container text-on-surface font-bold text-sm px-2.5 py-1 rounded-lg">9В</span>
+<span class="text-on-surface-variant text-xs font-medium flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">meeting_room</span> 210</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Литература</h4>
+<p class="text-sm text-on-surface-variant mt-1 flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1.5">person</span>
+                                    С. О'Коннор
+                                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Lesson Block 2 -->
+<section>
+<div class="flex items-center space-x-4 mb-6">
+<div class="bg-surface-container-high text-on-surface font-bold w-12 h-12 rounded-xl flex items-center justify-center text-xl shadow-sm">2</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Второй урок</h3>
+<p class="text-xs font-medium text-on-surface-variant">09:25 - 10:10</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Normal Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_8px_24px_-8px_rgba(5,52,92,0.04)] border border-outline-variant/15 flex flex-col justify-between h-40 hover:shadow-[0_12px_32px_-8px_rgba(5,52,92,0.08)] transition-shadow">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container text-on-surface font-bold text-sm px-2.5 py-1 rounded-lg">10А</span>
+<span class="text-on-surface-variant text-xs font-medium flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">meeting_room</span> Лаб 2</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Физика</h4>
+<p class="text-sm text-on-surface-variant mt-1 flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1.5">person</span>
+                                    Р. Фейнман
+                                </p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Поддержка - AI-Завуч</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#8c88fd",
+                        "on-background": "#05345c",
+                        "on-primary-fixed-variant": "#14007b",
+                        "tertiary-fixed-dim": "#58e7ab",
+                        "inverse-on-surface": "#8e9eb7",
+                        "tertiary": "#006d4a",
+                        "error-container": "#f97386",
+                        "on-secondary": "#f7f9ff",
+                        "on-error": "#fff7f7",
+                        "primary-container": "#8c88fd",
+                        "tertiary-dim": "#005f40",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed-dim": "#7f7bef",
+                        "inverse-primary": "#8c88fd",
+                        "error": "#a8364b",
+                        "surface-dim": "#c4dcff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#506076",
+                        "surface-variant": "#d2e4ff",
+                        "surface": "#f8f9ff",
+                        "outline-variant": "#91b4e4",
+                        "on-tertiary-fixed": "#00452d",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#5450c1",
+                        "on-primary-fixed": "#000000",
+                        "on-secondary-fixed": "#314055",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "surface-container-highest": "#d2e4ff",
+                        "on-surface-variant": "#3d618c",
+                        "on-tertiary-container": "#005a3c",
+                        "error-dim": "#6b0221",
+                        "on-error-container": "#6e0523",
+                        "on-primary-container": "#0c005c",
+                        "on-tertiary": "#e6ffee",
+                        "secondary-dim": "#44546a",
+                        "background": "#f8f9ff",
+                        "secondary-fixed": "#d3e4fe",
+                        "tertiary-fixed": "#69f6b8",
+                        "secondary-container": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-surface": "#05345c",
+                        "outline": "#5a7da9",
+                        "tertiary-container": "#69f6b8",
+                        "on-tertiary-fixed-variant": "#006544",
+                        "on-primary": "#fbf7ff",
+                        "inverse-surface": "#000f21",
+                        "primary-dim": "#4843b4",
+                        "primary": "#5450c1",
+                        "on-secondary-container": "#435368"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex font-body">
+<!-- SideNavBar -->
+<nav class="h-screen w-72 fixed left-0 top-0 z-50 bg-slate-50/80 backdrop-blur-xl shadow-[24px_0_40px_-12px_rgba(5,52,92,0.06)] flex flex-col py-8 px-6 space-y-2 border-r border-outline-variant/15">
+<div class="mb-10 px-2 flex items-center space-x-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-on-primary font-bold shadow-sm">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<h1 class="text-2xl font-black tracking-tighter text-[#05345c] mb-1">AI-Завуч</h1>
+<p class="text-xs text-on-surface-variant font-medium tracking-wide">Administrative Intelligence</p>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="dashboard">dashboard</span>
+<span>Дашборд</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="how_to_reg">how_to_reg</span>
+<span>Посещаемость</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span>Задачи</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_month">calendar_month</span>
+<span>Расписание</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="auto_awesome">auto_awesome</span>
+<span>AI-Помощник</span>
+</a>
+<div class="pt-8 pb-2">
+<p class="px-4 text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-bold">СИСТЕМА</p>
+</div>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="account_circle">account_circle</span>
+<span>Профиль</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+<span>Настройки</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-white/90 text-[#5450c1] shadow-[0_4px_12px_rgba(5,52,92,0.04)] font-bold scale-[1.02] transition-transform font-inter tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help_outline" data-weight="fill" style="font-variation-settings: 'FILL' 1;">help_outline</span>
+<span>Поддержка</span>
+</a>
+</div>
+<div class="mt-auto bg-surface-container-high rounded-xl p-4 flex items-center justify-between border border-outline-variant/20 shadow-sm">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary-fixed font-bold text-xs">
+                    AO
+                </div>
+<div>
+<p class="text-xs font-bold text-on-surface">Админ</p>
+<p class="text-[10px] text-on-surface-variant">Требуется проверка</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-72 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-surface/90 backdrop-blur-md flex justify-between items-center px-12 py-6 border-b border-outline-variant/15">
+<div class="flex items-center">
+<!-- Search Bar -->
+<div class="relative w-64 md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-b-2 border-outline focus:border-primary focus:outline-none rounded-t-md text-sm text-on-surface placeholder-on-surface-variant/70 transition-colors" placeholder="Поиск по базе знаний..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors relative group">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/30 overflow-hidden ml-2">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="Professional headshot of female administrator in soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAjdeMSyaC_DegVNVapwwu3UAi1yoaXeB5bOh9fbcJBXjeujGcvGSlcMXjpaowxEfgQD9TNt-TuLQDR-lTnXf3G5jgdowReyTIKvgd_0FvfGK0Czb32-fAoy_yH_7RxfCjINX5RYAS3D2vKw7uzso_uOk4nwwQC_nsTxTRHVbuj94WVh741mKAdz03-XzS957xKqbqLZ5VfjIDigTNJemcBBK-7MJ-BNuhaVB78XN-hleyaCrJtxxCWbpDPuOE9hOFXP3ORFMuvjDL"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 px-8 md:px-12 py-8 overflow-y-auto">
+<div class="mb-10">
+<h2 class="text-3xl font-bold text-on-surface tracking-tight mb-2">Поддержка и Диагностика</h2>
+<p class="text-on-surface-variant">Состояние системы, документация и технические журналы.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: System Status & Contacts -->
+<div class="lg:col-span-1 space-y-8">
+<!-- System Status Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 relative overflow-hidden shadow-[0_8px_30px_rgb(5,52,92,0.04)] border border-outline-variant/15">
+<div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary-container/20 to-transparent rounded-bl-full -mr-16 -mt-16 pointer-events-none"></div>
+<div class="flex justify-between items-center mb-6 relative z-10">
+<h3 class="text-lg font-bold text-on-surface">Статус Системы</h3>
+<span class="text-[10px] uppercase tracking-widest text-tertiary-dim bg-tertiary-container px-2 py-1 rounded-full font-bold">В норме</span>
+</div>
+<div class="space-y-4 relative z-10">
+<!-- Service Item -->
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dns">dns</span>
+<span class="font-medium text-sm text-on-surface">Основной бэкенд</span>
+</div>
+<div class="w-3 h-3 rounded-full bg-tertiary shadow-[0_0_8px_rgba(0,109,74,0.5)]"></div>
+</div>
+<!-- Service Item -->
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="psychology">psychology</span>
+<span class="font-medium text-sm text-on-surface">Движок NLP</span>
+</div>
+<div class="w-3 h-3 rounded-full bg-tertiary shadow-[0_0_8px_rgba(0,109,74,0.5)]"></div>
+</div>
+<!-- Service Item -->
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="smart_toy">smart_toy</span>
+<span class="font-medium text-sm text-on-surface">Интерфейс бота</span>
+</div>
+<div class="w-3 h-3 rounded-full bg-tertiary shadow-[0_0_8px_rgba(0,109,74,0.5)]"></div>
+</div>
+</div>
+<button class="w-full mt-6 py-2.5 rounded-lg bg-gradient-to-r from-primary to-primary-container text-white font-medium text-sm flex items-center justify-center space-x-2 hover:shadow-md transition-shadow relative z-10">
+<span class="material-symbols-outlined text-[18px]" data-icon="sync">sync</span>
+<span>Проверить все</span>
+</button>
+</div>
+<!-- Contacts Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_30px_rgb(5,52,92,0.04)] border border-outline-variant/15">
+<h3 class="text-lg font-bold text-on-surface mb-6">Контакты Разработчиков</h3>
+<div class="space-y-5">
+<div class="flex items-start space-x-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold mb-1">Email Поддержки</p>
+<a class="text-sm font-medium text-on-surface hover:text-primary transition-colors" href="mailto:support@scholastic-oracle.edu">support@scholastic.edu</a>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold mb-1">Репозиторий</p>
+<a class="text-sm font-medium text-primary hover:underline underline-offset-4 decoration-primary/50" href="#">github.com/edu-oracle/core</a>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="api">api</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold mb-1">Документация API</p>
+<a class="text-sm font-medium text-primary hover:underline underline-offset-4 decoration-primary/50" href="#">docs.scholastic.edu/api/v2</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Docs & Logs -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Documentation Accordion -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_30px_rgb(5,52,92,0.04)] border border-outline-variant/15">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="text-lg font-bold text-on-surface">База Знаний</h3>
+<p class="text-sm text-on-surface-variant mt-1">Часто задаваемые административные вопросы.</p>
+</div>
+<button class="text-sm font-medium text-primary hover:text-primary-container transition-colors">Показать всю документацию</button>
+</div>
+<div class="space-y-2">
+<!-- Accordion Item 1 -->
+<details class="group bg-surface-container-low rounded-lg transition-all duration-300">
+<summary class="flex justify-between items-center font-medium cursor-pointer list-none p-4 text-on-surface text-sm">
+<span>Как перекалибровать ИИ посещаемости?</span>
+<span class="transition group-open:rotate-180 material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="text-on-surface-variant text-sm mt-3 px-4 pb-4 leading-relaxed border-t border-outline-variant/20 pt-4">
+                                    Перейдите в Настройки &gt; Параметры посещаемости. Установите ползунок порога уверенности на более низкое значение (рекомендуется: 0.85), если система отклоняет слишком много записей, введенных вручную.
+                                </div>
+</details>
+<!-- Accordion Item 2 -->
+<details class="group bg-surface-container-low rounded-lg transition-all duration-300">
+<summary class="flex justify-between items-center font-medium cursor-pointer list-none p-4 text-on-surface text-sm">
+<span>Что означает ошибка 403-Auth?</span>
+<span class="transition group-open:rotate-180 material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="text-on-surface-variant text-sm mt-3 px-4 pb-4 leading-relaxed border-t border-outline-variant/20 pt-4">
+                                    Это указывает на истекший токен сессии между интерфейсом бота и основным бэкендом. Нажмите 'Проверить все' на панели статуса системы, чтобы принудительно обновить токен.
+                                </div>
+</details>
+<!-- Accordion Item 3 -->
+<details class="group bg-surface-container-low rounded-lg transition-all duration-300">
+<summary class="flex justify-between items-center font-medium cursor-pointer list-none p-4 text-on-surface text-sm">
+<span>Могу ли я экспортировать журналы конфликтов расписания?</span>
+<span class="transition group-open:rotate-180 material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="text-on-surface-variant text-sm mt-3 px-4 pb-4 leading-relaxed border-t border-outline-variant/20 pt-4">
+                                    Да. На вкладке 'Расписание' нажмите три точки (меню опций) в правом верхнем углу и выберите 'Экспорт конфликтов (CSV)'. Будут скачаны данные за последние 30 дней.
+                                </div>
+</details>
+<!-- Accordion Item 4 -->
+<details class="group bg-surface-container-low rounded-lg transition-all duration-300">
+<summary class="flex justify-between items-center font-medium cursor-pointer list-none p-4 text-on-surface text-sm">
+<span>Как добавить нового сотрудника в обучающую выборку NLP?</span>
+<span class="transition group-open:rotate-180 material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="text-on-surface-variant text-sm mt-3 px-4 pb-4 leading-relaxed border-t border-outline-variant/20 pt-4">
+                                    Сначала добавьте его профиль через вкладку 'Профиль'. Затем перейдите в AI-Помощник &gt; Настройки контекста и нажмите 'Синхронизировать данные персонала', чтобы обновить локальную модель словаря.
+                                </div>
+</details>
+</div>
+</div>
+<!-- Recent Logs -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_30px_rgb(5,52,92,0.04)] border border-outline-variant/15">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Журналы Системы</h3>
+<p class="text-sm text-on-surface-variant mt-1">Недавние события и транзакции.</p>
+</div>
+<!-- Filters -->
+<div class="flex gap-2">
+<select class="text-xs bg-surface-container-low text-on-surface border-b-2 border-outline rounded-t px-3 py-1.5 focus:outline-none focus:border-primary appearance-none pr-8 relative">
+<option>Все статусы</option>
+<option>Успех</option>
+<option>Предупреждение</option>
+<option>Ошибка</option>
+</select>
+<select class="text-xs bg-surface-container-low text-on-surface border-b-2 border-outline rounded-t px-3 py-1.5 focus:outline-none focus:border-primary appearance-none pr-8">
+<option>Все категории</option>
+<option>Auth</option>
+<option>Sync</option>
+<option>NLP</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead>
+<tr class="text-xs uppercase tracking-wider text-on-surface-variant border-b border-surface-container-highest">
+<th class="pb-3 font-semibold px-2">Время</th>
+<th class="pb-3 font-semibold px-2">Статус</th>
+<th class="pb-3 font-semibold px-2">Категория</th>
+<th class="pb-3 font-semibold px-2">Сообщение</th>
+<th class="pb-3 font-semibold px-2">Отправитель</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low text-on-surface">
+<!-- Log Row 1 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-2 text-on-surface-variant font-mono text-xs">14:32:01</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-tertiary-container text-on-tertiary-container">200 OK</span>
+</td>
+<td class="py-3 px-2">Синхронизация</td>
+<td class="py-3 px-2 truncate max-w-[200px]">Список посещаемости успешно синхронизирован.</td>
+<td class="py-3 px-2 font-medium">Cron_Daemon</td>
+</tr>
+<!-- Log Row 2 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-2 text-on-surface-variant font-mono text-xs">14:15:44</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-error-container text-on-error-container">403 ERR</span>
+</td>
+<td class="py-3 px-2">Авторизация</td>
+<td class="py-3 px-2 truncate max-w-[200px]">Клиентом предоставлен неверный токен API.</td>
+<td class="py-3 px-2 font-medium text-error">Bot_Gateway</td>
+</tr>
+<!-- Log Row 3 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-2 text-on-surface-variant font-mono text-xs">13:50:12</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface-variant text-on-surface">ИНФО</span>
+</td>
+<td class="py-3 px-2">NLP</td>
+<td class="py-3 px-2 truncate max-w-[200px]">Контекстная модель обновлена (дельта: 0.04мс).</td>
+<td class="py-3 px-2 font-medium">NLP_Engine</td>
+</tr>
+<!-- Log Row 4 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-2 text-on-surface-variant font-mono text-xs">12:00:00</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-tertiary-container text-on-tertiary-container">200 OK</span>
+</td>
+<td class="py-3 px-2">Резервное копирование</td>
+<td class="py-3 px-2 truncate max-w-[200px]">Ежедневный снимок создан (Размер: 45МБ).</td>
+<td class="py-3 px-2 font-medium">System</td>
+</tr>
+<!-- Log Row 5 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-2 text-on-surface-variant font-mono text-xs">11:22:18</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container text-on-secondary-container">ПРЕДУПРЕЖДЕНИЕ</span>
+</td>
+<td class="py-3 px-2">API</td>
+<td class="py-3 px-2 truncate max-w-[200px]">Приближение к лимиту скорости (95% мощности).</td>
+<td class="py-3 px-2 font-medium text-secondary">Proxy_Node</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-4 text-center">
+<button class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors inline-flex items-center space-x-1">
+<span>Загрузить больше логов</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_drop_down">arrow_drop_down</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

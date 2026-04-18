@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI-Помощник</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#8c88fd",
+                        "on-background": "#05345c",
+                        "on-primary-fixed-variant": "#14007b",
+                        "tertiary-fixed-dim": "#58e7ab",
+                        "inverse-on-surface": "#8e9eb7",
+                        "tertiary": "#006d4a",
+                        "error-container": "#f97386",
+                        "on-secondary": "#f7f9ff",
+                        "on-error": "#fff7f7",
+                        "primary-container": "#8c88fd",
+                        "tertiary-dim": "#005f40",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed-dim": "#7f7bef",
+                        "inverse-primary": "#8c88fd",
+                        "error": "#a8364b",
+                        "surface-dim": "#c4dcff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#506076",
+                        "surface-variant": "#d2e4ff",
+                        "surface": "#f8f9ff",
+                        "outline-variant": "#91b4e4",
+                        "on-tertiary-fixed": "#00452d",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#5450c1",
+                        "on-primary-fixed": "#000000",
+                        "on-secondary-fixed": "#314055",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "surface-container-highest": "#d2e4ff",
+                        "on-surface-variant": "#3d618c",
+                        "on-tertiary-container": "#005a3c",
+                        "error-dim": "#6b0221",
+                        "on-error-container": "#6e0523",
+                        "on-primary-container": "#0c005c",
+                        "on-tertiary": "#e6ffee",
+                        "secondary-dim": "#44546a",
+                        "background": "#f8f9ff",
+                        "secondary-fixed": "#d3e4fe",
+                        "tertiary-fixed": "#69f6b8",
+                        "secondary-container": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-surface": "#05345c",
+                        "outline": "#5a7da9",
+                        "tertiary-container": "#69f6b8",
+                        "on-tertiary-fixed-variant": "#006544",
+                        "on-primary": "#fbf7ff",
+                        "inverse-surface": "#000f21",
+                        "primary-dim": "#4843b4",
+                        "primary": "#5450c1",
+                        "on-secondary-container": "#435368"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-hidden">
+<!-- SideNavBar -->
+<nav class="h-screen w-72 fixed left-0 top-0 z-50 bg-slate-50/80 backdrop-blur-xl shadow-[24px_0_40px_-12px_rgba(5,52,92,0.06)] flex flex-col py-8 px-6 space-y-2 border-r border-outline-variant/15">
+<div class="flex items-center space-x-3 mb-10 px-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-on-primary font-bold shadow-sm">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="text-2xl font-black tracking-tighter text-[#05345c]">AI-Завуч</h1>
+<p class="text-xs text-on-surface-variant font-medium">Административный интеллект</p>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<!-- Inactive -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>Дашборд</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg">how_to_reg</span>
+<span>Посещаемость</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg">assignment_turned_in</span>
+<span>Задачи</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+<span>Расписание</span>
+</a>
+<!-- Active -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-white/90 text-[#5450c1] shadow-[0_4px_12px_rgba(5,52,92,0.04)] font-bold scale-[1.02] transition-transform font-inter tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>AI-Помощник</span>
+</a>
+<div class="pt-8 pb-2">
+<p class="px-4 text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-bold">Система</p>
+</div>
+<!-- Inactive -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg">account_circle</span>
+<span>Профиль</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span>Настройки</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-[#3d618c] opacity-70 hover:opacity-100 hover:bg-white/50 transition-all duration-300 font-inter tracking-tight text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg">help_outline</span>
+<span>Поддержка</span>
+</a>
+</div>
+<div class="mt-auto bg-surface-container-high rounded-xl p-4 flex items-center justify-between border border-outline-variant/20 shadow-sm">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary-fixed font-bold text-xs">
+                    AO
+                </div>
+<div>
+<p class="text-xs font-bold text-on-surface">Admin</p>
+<p class="text-[10px] text-on-surface-variant">Требуется проверка</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-72 flex flex-col h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-surface/90 backdrop-blur-md flex justify-between items-center px-12 py-6 bg-surface-container-lowest shadow-[0_4px_24px_-12px_rgba(5,52,92,0.04)] relative">
+<div class="flex items-center space-x-4 w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-b border-outline rounded-t-lg pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-primary focus:bg-surface-container-highest transition-colors text-on-surface placeholder-on-surface-variant/50" placeholder="Поиск по базе знаний..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-on-surface-variant hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container-highest">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="professional portrait of school administrator in modern office with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzZRVw-fC5NieVFPH59gOozc64w89unOeNHkmoQJPZR6oC5fPWAhfr5_y9JjSKPFO6rgMOSWLtE7ujijS5tl0rt8KRNpvV2J6FsbrkDOHl1Qgt78q19llamWzAs9G4VPCLzY8OEpJkhIL8KHTYZhENuKyxnxosGdgQ3QlanhNA_DdNMuhhV-r6Hmt0-6ib5bKAEqdFor-uu5z5xCGPwg5FobyrtRys9IDHAjfiIwULXBhXyRvuKa2i9jfOdRI9bI4comWN7KYykuFg"/>
+</div>
+</div>
+</header>
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto p-8 flex flex-col space-y-8 pb-32">
+<!-- Quick Questions Header -->
+<div class="max-w-4xl mx-auto w-full mb-4">
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Быстрые действия</span>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<button class="bg-surface-container-lowest border border-outline-variant/15 p-4 rounded-xl text-left hover:bg-surface-container-low transition-colors group flex flex-col justify-between h-24 shadow-[0_8px_24px_-12px_rgba(5,52,92,0.04)]">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">description</span>
+<span class="text-sm font-semibold text-on-surface leading-tight">Последние приказы МОН</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant/15 p-4 rounded-xl text-left hover:bg-surface-container-low transition-colors group flex flex-col justify-between h-24 shadow-[0_8px_24px_-12px_rgba(5,52,92,0.04)]">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">health_and_safety</span>
+<span class="text-sm font-semibold text-on-surface leading-tight">Санитарные нормы</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant/15 p-4 rounded-xl text-left hover:bg-surface-container-low transition-colors group flex flex-col justify-between h-24 shadow-[0_8px_24px_-12px_rgba(5,52,92,0.04)]">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">schedule</span>
+<span class="text-sm font-semibold text-on-surface leading-tight">Создать расписание</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant/15 p-4 rounded-xl text-left hover:bg-surface-container-low transition-colors group flex flex-col justify-between h-24 shadow-[0_8px_24px_-12px_rgba(5,52,92,0.04)]">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">summarize</span>
+<span class="text-sm font-semibold text-on-surface leading-tight">Сводка отчетов</span>
+</button>
+</div>
+</div>
+<!-- Chat History -->
+<div class="max-w-4xl mx-auto w-full space-y-8">
+<!-- User Message -->
+<div class="flex justify-end">
+<div class="bg-surface-container-lowest border border-outline-variant/15 p-5 rounded-2xl rounded-tr-sm max-w-2xl shadow-[0_4px_12px_-4px_rgba(5,52,92,0.04)]">
+<p class="text-on-surface text-sm leading-relaxed">What are the updated guidelines for organizing the spring break schedule according to the recent Ministry of Education circular?</p>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex justify-start">
+<div class="flex space-x-4 max-w-3xl">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center flex-shrink-0 shadow-[0_8px_16px_-4px_rgba(84,80,193,0.3)]">
+<span class="material-symbols-outlined text-on-primary text-xl">auto_awesome</span>
+</div>
+<div class="space-y-4 pt-1">
+<div class="bg-surface-container-low p-6 rounded-2xl rounded-tl-sm text-sm text-on-surface leading-relaxed shadow-[0_4px_24px_-12px_rgba(5,52,92,0.04)]">
+<p class="mb-4">Based on the Ministry of Education Order №245 dated March 1, the key updates for the spring break schedule are as follows:</p>
+<ul class="list-disc pl-5 space-y-2 text-on-surface-variant">
+<li>The standard break duration remains 7 calendar days.</li>
+<li>Schools are permitted to shift dates by up to 3 days based on local heating availability.</li>
+<li>Compensatory classes for days lost to air raid alerts must not exceed 2 additional hours per week.</li>
+</ul>
+</div>
+<!-- Sources & Simplified Toggle -->
+<div class="flex items-center justify-between mt-2">
+<div class="flex space-x-2">
+<span class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant text-xs px-3 py-1.5 rounded-full flex items-center space-x-1 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[14px]">link</span>
+<span>Order №245</span>
+</span>
+</div>
+<div class="flex items-center space-x-2 bg-surface-container-lowest px-3 py-1.5 rounded-full border border-outline-variant/15 shadow-sm">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Упростить ответ</span>
+<button class="w-8 h-4 bg-primary rounded-full relative transition-colors focus:outline-none">
+<span class="absolute right-0.5 top-0.5 w-3 h-3 bg-white rounded-full shadow-sm transition-transform"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- User Voice Message -->
+<div class="flex justify-end">
+<div class="bg-surface-container-lowest border border-outline-variant/15 p-5 rounded-2xl rounded-tr-sm max-w-2xl shadow-[0_4px_12px_-4px_rgba(5,52,92,0.04)]">
+<div class="flex items-center space-x-3 mb-3 pb-3 border-b border-outline-variant/15">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-full">mic</span>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden flex space-x-1">
+<div class="h-full bg-primary w-1/5 rounded-full"></div>
+<div class="h-full bg-primary/60 w-1/5 rounded-full"></div>
+<div class="h-full bg-primary/30 w-1/5 rounded-full"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">0:14</span>
+</div>
+<p class="text-on-surface text-sm leading-relaxed italic">"Create a task for the maintenance team to check the ventilation in the main gym before next week."</p>
+</div>
+</div>
+<!-- AI Response Task Preview -->
+<div class="flex justify-start">
+<div class="flex space-x-4 max-w-3xl w-full">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center flex-shrink-0 shadow-[0_8px_16px_-4px_rgba(84,80,193,0.3)]">
+<span class="material-symbols-outlined text-on-primary text-xl">auto_awesome</span>
+</div>
+<div class="space-y-4 w-full pt-1">
+<div class="bg-tertiary-container p-6 rounded-2xl rounded-tl-sm shadow-[0_4px_24px_-12px_rgba(5,52,92,0.04)]">
+<div class="flex items-center space-x-2 mb-4 text-on-tertiary-container">
+<span class="material-symbols-outlined">assignment</span>
+<h3 class="text-sm font-bold tracking-tight">Черновик задачи создан</h3>
+</div>
+<div class="bg-surface-container-lowest/80 p-4 rounded-xl border border-tertiary-dim/10">
+<p class="text-sm font-semibold text-on-surface mb-1">Проверить вентиляцию в главном спортзале</p>
+<p class="text-xs text-on-surface-variant mb-3">Исполнитель: Техническая служба | Срок: Следующая неделя</p>
+<div class="flex space-x-3">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold shadow-sm hover:shadow-md transition-shadow">Подтвердить и назначить</button>
+<button class="bg-transparent border border-outline-variant/30 text-on-surface px-4 py-2 rounded-lg text-xs font-bold hover:bg-surface-container-high transition-colors">Редактировать</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="absolute bottom-0 left-72 right-0 bg-surface/90 backdrop-blur-xl border-t border-outline-variant/15 p-6 z-30">
+<div class="max-w-4xl mx-auto relative">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-[0_12px_32px_-16px_rgba(5,52,92,0.08)] flex items-end p-2 focus-within:border-primary transition-colors">
+<button class="p-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-xl transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none py-3 px-4 text-sm text-on-surface placeholder-on-surface-variant/50 max-h-32" placeholder="Спросите AI-Завуча или дайте команду..." rows="1" style="min-height: 48px;"></textarea>
+<div class="flex space-x-2 p-1">
+<button class="p-3 bg-surface-container-low text-primary rounded-xl hover:bg-surface-container-high transition-colors group relative">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">mic</span>
+<span class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Голосовая команда</span>
+</button>
+<button class="p-3 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl shadow-sm hover:shadow-md transition-all hover:scale-105">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+<div class="text-center mt-3">
+<p class="text-[10px] text-on-surface-variant/70">ИИ может выдавать неточную информацию о людях, местах или фактах. Проверяйте критические данные.</p>
+</div>
+</div>
+</div>
+</main>
+</body></html>

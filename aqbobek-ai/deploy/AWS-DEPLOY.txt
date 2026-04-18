@@ -1,0 +1,64 @@
+Aqbobek AI — деплой на AWS EC2 (Ubuntu 22.04+)
+
+1) EC2
+   - AMI: Ubuntu Server 22.04 LTS (или 24.04)
+   - Тип: t3.small или выше (RAM ≥ 2 GB для Chroma + Postgres + сервисов)
+   - Диск: 20–30 GB gp3
+   - Security Group:
+     • 22/tcp — только ваш IP (SSH)
+     • 80/tcp — 0.0.0.0/0 (HTTP, Nginx)
+     • 443/tcp — 0.0.0.0/0 (HTTPS, когда настроите сертификаты)
+   - Выделите Elastic IP и привяжите к инстансу (стабильный URL для вебхуков)
+
+2) На инстансе (один раз): установка Docker
+   sudo bash deploy/ec2-install-docker.sh
+   (перелогиньтесь, чтобы группа docker применилась: newgrp docker)
+
+3) Копирование проекта на сервер (с вашего Mac)
+   cd "/path/to/AIS hackaton 2 step/aqbobek-ai"
+   rsync -avz --exclude '.git' --exclude 'node_modules' --exclude '__pycache__' \
+     ./ ubuntu@YOUR_ELASTIC_IP:~/aqbobek-ai/
+
+4) Секреты на сервере
+   ssh ubuntu@YOUR_ELASTIC_IP
+   cd ~/aqbobek-ai
+   cp .env.example .env
+   nano .env   # OPENAI_API_KEY, TELEGRAM_*, GREEN_API_*, POSTGRES_PASSWORD, SECRET_KEY
+
+5) Запуск в проде
+   cd ~/aqbobek-ai
+   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+   (первый старт: сборка образов 5–15 мин; nginx собирается из ./nginx с копированием nginx.conf внутрь образа)
+
+6) Проверка
+   curl -s http://localhost/api/health
+   curl -s http://YOUR_PUBLIC_IP/api/health
+
+7) Вебхуки (после того как IP/домен доступен с интернета)
+   Green API: URL вебхука входящих сообщений:
+     https://YOUR_DOMAIN_OR_IP/webhook/whatsapp
+   (для самоподписанного HTTPS Green API может не принять — тогда используйте домен + Let’s Encrypt)
+
+8) HTTPS (рекомендуется)
+   Установите certbot на хосте или используйте отдельный reverse-proxy.
+   Положите fullchain.pem и privkey.pem в nginx/certs/ и расширьте nginx.conf под listen 443 ssl.
+
+9) Импорт «нагрузка + расписание» из Excel в JSON и в PostgreSQL
+   Исходники лежат в data/source/*.xlsx (или рядом с aqbobek-ai в папке «AIS hackaton 2 step»).
+   Локально (Mac), из каталога aqbobek-ai:
+     pip3 install openpyxl psycopg2-binary
+     python3 scripts/import_school_xlsx.py --write-json
+   Это перезапишет data/seed/employees.json и data/seed/schedule.json из двух xlsx.
+   Чтобы сразу залить в Postgres на хосте (не только JSON), с машины где доступен порт БД:
+     python3 scripts/import_school_xlsx.py --write-json --database-url postgresql://aqbobek:ПАРОЛЬ@localhost:5432/aqbobek
+   В Docker без проброса порта:
+     docker compose cp scripts/import_school_xlsx.py backend:/tmp/
+     docker compose cp ../нагрузка*.xlsx backend:/tmp/wl.xlsx
+     docker compose cp ../для*.xlsx backend:/tmp/sc.xlsx
+     docker compose exec backend bash -lc 'pip install openpyxl psycopg2-binary -q && python3 /tmp/import_school_xlsx.py --workload /tmp/wl.xlsx --schedule /tmp/sc.xlsx --write-json --database-url postgresql://aqbobek:ПАРОЛЬ@postgres:5432/aqbobek'
+   Внимание: --database-url очищает tasks и перезаписывает employees, rooms, schedule_slots.
+   Если меняли только JSON и нужен сид при пустой БД: docker compose down -v (удалит данные) и снова up -d.
+
+Обновление версии на сервере:
+  rsync ... (как в п.3)
+  ssh ... "cd ~/aqbobek-ai && docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build"

@@ -1,0 +1,3516 @@
+{
+  "planned_assessments": [
+    {
+      "id": 1,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 2,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 3,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-18",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 4,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-27",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 5,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 6,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 7,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 8,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 9,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 10,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 11,
+      "grade_label": "7",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 12,
+      "grade_label": "7",
+      "subject": "геометрия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 13,
+      "grade_label": "7",
+      "subject": "геометрия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 14,
+      "grade_label": "7",
+      "subject": "геометрия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 15,
+      "grade_label": "7",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 16,
+      "grade_label": "7",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 17,
+      "grade_label": "7",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 18,
+      "grade_label": "7",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 19,
+      "grade_label": "7",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 20,
+      "grade_label": "7",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 21,
+      "grade_label": "7",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 22,
+      "grade_label": "7",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 23,
+      "grade_label": "7",
+      "subject": "химия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-23",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 24,
+      "grade_label": "7",
+      "subject": "химия",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 25,
+      "grade_label": "7",
+      "subject": "химия",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 26,
+      "grade_label": "7",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 27,
+      "grade_label": "7",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 28,
+      "grade_label": "7",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 29,
+      "grade_label": "7",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 30,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-21",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 31,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-22",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 32,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-23",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 33,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_2",
+      "assessment_date": "2026-01-28",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 34,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_2",
+      "assessment_date": "2026-01-29",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 35,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_2",
+      "assessment_date": "2026-01-30",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 36,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 37,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 38,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 39,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 40,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 41,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 42,
+      "grade_label": "7",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 43,
+      "grade_label": "7",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 44,
+      "grade_label": "7",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 45,
+      "grade_label": "7",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 46,
+      "grade_label": "7",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 47,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 48,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 49,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 50,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 51,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 52,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 53,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 54,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 55,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 56,
+      "grade_label": "7",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 57,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-09",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 58,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 59,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 60,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 61,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 62,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 63,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 64,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 65,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 66,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 67,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 68,
+      "grade_label": "7",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 69,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-21",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 70,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-22",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 71,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 72,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 73,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 74,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 75,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 76,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 77,
+      "grade_label": "7",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 78,
+      "grade_label": "7",
+      "subject": "қазақ тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-28",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 79,
+      "grade_label": "7",
+      "subject": "қазақ тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 80,
+      "grade_label": "7",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 81,
+      "grade_label": "7",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 82,
+      "grade_label": "7",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 83,
+      "grade_label": "7",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 84,
+      "grade_label": "7",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 85,
+      "grade_label": "7",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 86,
+      "grade_label": "7",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 87,
+      "grade_label": "7",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 88,
+      "grade_label": "7",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 89,
+      "grade_label": "7",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 90,
+      "grade_label": "7",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 91,
+      "grade_label": "7",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-18",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 92,
+      "grade_label": "7",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 93,
+      "grade_label": "7",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 94,
+      "grade_label": "7",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 95,
+      "grade_label": "7",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 96,
+      "grade_label": "7",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 97,
+      "grade_label": "7",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 98,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 99,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 100,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 101,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 102,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 103,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 104,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 105,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 106,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 107,
+      "grade_label": "7",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 108,
+      "grade_label": "8",
+      "subject": "алгебра",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-20",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 109,
+      "grade_label": "8",
+      "subject": "алгебра",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-24",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 110,
+      "grade_label": "8",
+      "subject": "алгебра",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 111,
+      "grade_label": "8",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 112,
+      "grade_label": "8",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 113,
+      "grade_label": "8",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 114,
+      "grade_label": "8",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 115,
+      "grade_label": "8",
+      "subject": "геометрия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 116,
+      "grade_label": "8",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 117,
+      "grade_label": "8",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 118,
+      "grade_label": "8",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 119,
+      "grade_label": "8",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 120,
+      "grade_label": "8",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 121,
+      "grade_label": "8",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 122,
+      "grade_label": "8",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 123,
+      "grade_label": "8",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 124,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-26",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 125,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-27",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 126,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 127,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 128,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-18",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 129,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 130,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 131,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 132,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 133,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 134,
+      "grade_label": "8",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 135,
+      "grade_label": "8",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 136,
+      "grade_label": "8",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 137,
+      "grade_label": "8",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 138,
+      "grade_label": "8",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 139,
+      "grade_label": "8",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 140,
+      "grade_label": "8",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 141,
+      "grade_label": "8",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 142,
+      "grade_label": "8",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 143,
+      "grade_label": "8",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 144,
+      "grade_label": "8",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 145,
+      "grade_label": "8",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 146,
+      "grade_label": "8",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 147,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 148,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 149,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 150,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 151,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 152,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 153,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 154,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 155,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 156,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 157,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 158,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 159,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 160,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 161,
+      "grade_label": "8",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 162,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-09",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 163,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 164,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 165,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 166,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 167,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 168,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 169,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 170,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 171,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 172,
+      "grade_label": "8",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 173,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 174,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 175,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 176,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 177,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 178,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 179,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 180,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 181,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 182,
+      "grade_label": "8",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 183,
+      "grade_label": "8",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 184,
+      "grade_label": "8",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 185,
+      "grade_label": "8",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 186,
+      "grade_label": "8",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 187,
+      "grade_label": "8",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 188,
+      "grade_label": "8",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 189,
+      "grade_label": "8",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 190,
+      "grade_label": "8",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 191,
+      "grade_label": "8",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 192,
+      "grade_label": "8",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 193,
+      "grade_label": "8",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 194,
+      "grade_label": "8",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 195,
+      "grade_label": "8",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 196,
+      "grade_label": "8",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 197,
+      "grade_label": "8",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 198,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 199,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 200,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 201,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 202,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 203,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 204,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 205,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 206,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 207,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 208,
+      "grade_label": "8",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 209,
+      "grade_label": "9",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 210,
+      "grade_label": "9",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 211,
+      "grade_label": "9",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 212,
+      "grade_label": "9",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 213,
+      "grade_label": "9",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 214,
+      "grade_label": "9",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 215,
+      "grade_label": "9",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 216,
+      "grade_label": "9",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 217,
+      "grade_label": "9",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 218,
+      "grade_label": "9",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 219,
+      "grade_label": "9",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 220,
+      "grade_label": "9",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 221,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-14",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 222,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-15",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 223,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 224,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-19",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 225,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-20",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 226,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 227,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 228,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_2",
+      "assessment_date": "2026-02-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 229,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 230,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "BJB_3",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 231,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 232,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 233,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 234,
+      "grade_label": "9",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 235,
+      "grade_label": "9",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 236,
+      "grade_label": "9",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 237,
+      "grade_label": "9",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 238,
+      "grade_label": "9",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 239,
+      "grade_label": "9",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 240,
+      "grade_label": "9",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 241,
+      "grade_label": "9",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 242,
+      "grade_label": "9",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 243,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-09",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 244,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 245,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 246,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 247,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 248,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 249,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 250,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 251,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 252,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 253,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 254,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 255,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 256,
+      "grade_label": "9",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 257,
+      "grade_label": "9",
+      "subject": "ДЖ тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 258,
+      "grade_label": "9",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 259,
+      "grade_label": "9",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 260,
+      "grade_label": "9",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 261,
+      "grade_label": "9",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 262,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-26",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 263,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-27",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 264,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-01-28",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 265,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 266,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 267,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 268,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 269,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 270,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 271,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 272,
+      "grade_label": "9",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 273,
+      "grade_label": "9",
+      "subject": "қазақ тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 274,
+      "grade_label": "9",
+      "subject": "қазақ тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 275,
+      "grade_label": "9",
+      "subject": "қазақ тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 276,
+      "grade_label": "9",
+      "subject": "қазақ тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 277,
+      "grade_label": "9",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 278,
+      "grade_label": "9",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 279,
+      "grade_label": "9",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 280,
+      "grade_label": "9",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 281,
+      "grade_label": "9",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 282,
+      "grade_label": "9",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 283,
+      "grade_label": "9",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 284,
+      "grade_label": "9",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 285,
+      "grade_label": "9",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 286,
+      "grade_label": "9",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 287,
+      "grade_label": "9",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 288,
+      "grade_label": "9",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 289,
+      "grade_label": "9",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 290,
+      "grade_label": "9",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 291,
+      "grade_label": "9",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 292,
+      "grade_label": "9",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-11",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 293,
+      "grade_label": "9",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 294,
+      "grade_label": "9",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 295,
+      "grade_label": "9",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 296,
+      "grade_label": "9",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 297,
+      "grade_label": "9",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 298,
+      "grade_label": "9",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 299,
+      "grade_label": "9",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 300,
+      "grade_label": "9",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 301,
+      "grade_label": "9",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 302,
+      "grade_label": "9",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 303,
+      "grade_label": "9",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 304,
+      "grade_label": "9",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 305,
+      "grade_label": "9",
+      "subject": "құқық негіздері",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 306,
+      "grade_label": "9",
+      "subject": "құқық негіздері",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 307,
+      "grade_label": "9",
+      "subject": "құқық негіздері",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 308,
+      "grade_label": "9",
+      "subject": "құқық негіздері",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 309,
+      "grade_label": "9",
+      "subject": "құқық негіздері",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 310,
+      "grade_label": "10",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 311,
+      "grade_label": "10",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 312,
+      "grade_label": "10",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 313,
+      "grade_label": "10",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 314,
+      "grade_label": "10",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 315,
+      "grade_label": "10",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 316,
+      "grade_label": "10",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 317,
+      "grade_label": "10",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 318,
+      "grade_label": "10",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 319,
+      "grade_label": "10",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 320,
+      "grade_label": "10",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 321,
+      "grade_label": "10",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 322,
+      "grade_label": "10",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 323,
+      "grade_label": "10",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 324,
+      "grade_label": "10",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 325,
+      "grade_label": "10",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 326,
+      "grade_label": "10",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 327,
+      "grade_label": "10",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 328,
+      "grade_label": "10",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 329,
+      "grade_label": "10",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 330,
+      "grade_label": "10",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 331,
+      "grade_label": "10",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 332,
+      "grade_label": "10",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 333,
+      "grade_label": "10",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 334,
+      "grade_label": "10",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 335,
+      "grade_label": "10",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 336,
+      "grade_label": "10",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 337,
+      "grade_label": "10",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 338,
+      "grade_label": "10",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 339,
+      "grade_label": "10",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 340,
+      "grade_label": "10",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 341,
+      "grade_label": "10",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 342,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 343,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 344,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 345,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 346,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 347,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "BJB_1",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 348,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 349,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 350,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 351,
+      "grade_label": "10",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 352,
+      "grade_label": "10",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 353,
+      "grade_label": "10",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 354,
+      "grade_label": "10",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 355,
+      "grade_label": "10",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 356,
+      "grade_label": "10",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 357,
+      "grade_label": "10",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 358,
+      "grade_label": "10",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 359,
+      "grade_label": "10",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 360,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 361,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 362,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-09",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 363,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 364,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 365,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 366,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 367,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 368,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 369,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 370,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 371,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 372,
+      "grade_label": "10",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 373,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 374,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 375,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 376,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 377,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-02",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 378,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-03",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 379,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-04",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 380,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-05",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 381,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 382,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 383,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 384,
+      "grade_label": "10",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 385,
+      "grade_label": "11",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 386,
+      "grade_label": "11",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 387,
+      "grade_label": "11",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 388,
+      "grade_label": "11",
+      "subject": "алгебра",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 389,
+      "grade_label": "11",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 390,
+      "grade_label": "11",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 391,
+      "grade_label": "11",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 392,
+      "grade_label": "11",
+      "subject": "геометрия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 393,
+      "grade_label": "11",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 394,
+      "grade_label": "11",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 395,
+      "grade_label": "11",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 396,
+      "grade_label": "11",
+      "subject": "физика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 397,
+      "grade_label": "11",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 398,
+      "grade_label": "11",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 399,
+      "grade_label": "11",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 400,
+      "grade_label": "11",
+      "subject": "химия",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 401,
+      "grade_label": "11",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 402,
+      "grade_label": "11",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 403,
+      "grade_label": "11",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 404,
+      "grade_label": "11",
+      "subject": "биология",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 405,
+      "grade_label": "11",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 406,
+      "grade_label": "11",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 407,
+      "grade_label": "11",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 408,
+      "grade_label": "11",
+      "subject": "информатика",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 409,
+      "grade_label": "11",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 410,
+      "grade_label": "11",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 411,
+      "grade_label": "11",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 412,
+      "grade_label": "11",
+      "subject": "география",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 413,
+      "grade_label": "11",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 414,
+      "grade_label": "11",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 415,
+      "grade_label": "11",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 416,
+      "grade_label": "11",
+      "subject": "ДЖ тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 417,
+      "grade_label": "11",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 418,
+      "grade_label": "11",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 419,
+      "grade_label": "11",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 420,
+      "grade_label": "11",
+      "subject": "Қазақстан тарихы",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 421,
+      "grade_label": "11",
+      "subject": "қазақ тілі",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 422,
+      "grade_label": "11",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 423,
+      "grade_label": "11",
+      "subject": "қазақ тілі",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 424,
+      "grade_label": "11",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 425,
+      "grade_label": "11",
+      "subject": "қазақ тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 426,
+      "grade_label": "11",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_1",
+      "assessment_date": "2026-02-10",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 427,
+      "grade_label": "11",
+      "subject": "қазақ әдебиеті",
+      "kind": "BJB_2",
+      "assessment_date": "2026-03-06",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 428,
+      "grade_label": "11",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 429,
+      "grade_label": "11",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 430,
+      "grade_label": "11",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 431,
+      "grade_label": "11",
+      "subject": "қазақ әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 432,
+      "grade_label": "11",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 433,
+      "grade_label": "11",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 434,
+      "grade_label": "11",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 435,
+      "grade_label": "11",
+      "subject": "орыс тілі және әдебиеті",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 436,
+      "grade_label": "11",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-12",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 437,
+      "grade_label": "11",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-13",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 438,
+      "grade_label": "11",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-16",
+      "source_sheet": "БЖБ кестесі"
+    },
+    {
+      "id": 439,
+      "grade_label": "11",
+      "subject": "ағылшын тілі",
+      "kind": "TJB",
+      "assessment_date": "2026-03-17",
+      "source_sheet": "БЖБ кестесі"
+    }
+  ]
+}

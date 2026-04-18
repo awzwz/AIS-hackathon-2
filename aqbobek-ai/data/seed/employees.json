@@ -1,0 +1,564 @@
+[
+  {
+    "id": 1,
+    "full_name": "Нажмадинов Марат",
+    "role": "teacher",
+    "weekly_hours": 19,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "206",
+    "subjects": [
+      "алгебра",
+      "геометрия",
+      "ҰБТ",
+      "мат.сау",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 2,
+    "full_name": "Есалина Айзада",
+    "role": "teacher",
+    "weekly_hours": 19,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "205",
+    "subjects": [
+      "алгебра",
+      "геометрия",
+      "ҰБТ",
+      "мат.сау",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 3,
+    "full_name": "Даулетбаева Сая",
+    "role": "teacher",
+    "weekly_hours": 20,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "204",
+    "subjects": [
+      "алгебра",
+      "геометрия",
+      "ҰБТ",
+      "мат.сау",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 4,
+    "full_name": "Жоламан Мейрамбек",
+    "role": "teacher",
+    "weekly_hours": 21,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "109",
+    "subjects": [
+      "алгебра",
+      "геометрия",
+      "ҰБТ",
+      "мат.сау",
+      "қосымша",
+      "қарж сауат"
+    ]
+  },
+  {
+    "id": 5,
+    "full_name": "Арыстанғалиқызы Ақмарал",
+    "role": "teacher",
+    "weekly_hours": 21,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "алгебра",
+      "геометрия",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 6,
+    "full_name": "Сулейманов Бегдулла",
+    "role": "teacher",
+    "weekly_hours": 24,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "209",
+    "subjects": [
+      "физика",
+      "ҰБТ",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 7,
+    "full_name": "Сунгариева Айгерим Бисенбаевна",
+    "role": "teacher",
+    "weekly_hours": 18,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "209",
+    "subjects": [
+      "физика",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 8,
+    "full_name": "Ахметова Индира",
+    "role": "teacher",
+    "weekly_hours": 25,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "информатика",
+      "ҰБТ",
+      "программалау"
+    ]
+  },
+  {
+    "id": 9,
+    "full_name": "Сапар Елжан Шакизадаұлы",
+    "role": "teacher",
+    "weekly_hours": 3,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "информатика"
+    ]
+  },
+  {
+    "id": 10,
+    "full_name": "Балтабай Жанболат Бекболатұлы",
+    "role": "teacher",
+    "weekly_hours": 22,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "306",
+    "subjects": [
+      "қазақстан тарихы",
+      "дүниежүзі тарихы",
+      "ҰБТ Қ.тарих",
+      "ҰБТ ДЖ.тарих"
+    ]
+  },
+  {
+    "id": 11,
+    "full_name": "Қангерей Қанат",
+    "role": "teacher",
+    "weekly_hours": 23,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "310",
+    "subjects": [
+      "қазақстан тарихы",
+      "дүниежүзі тарихы",
+      "құқық негіздері",
+      "ҰБТ құқық"
+    ]
+  },
+  {
+    "id": 12,
+    "full_name": "Ақырап Ақерке",
+    "role": "teacher",
+    "weekly_hours": 21,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "304",
+    "subjects": [
+      "IELTS",
+      "қосымша",
+      "ағылшын тілі/ҰБТ",
+      "олимпиада"
+    ]
+  },
+  {
+    "id": 13,
+    "full_name": "Таңатар Мадина",
+    "role": "teacher",
+    "weekly_hours": 19,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "305",
+    "subjects": [
+      "IELTS",
+      "қосымша",
+      "ағылшын тілі/ҰБТ",
+      "олимпиада"
+    ]
+  },
+  {
+    "id": 14,
+    "full_name": "Қайыржанова Аружан",
+    "role": "teacher",
+    "weekly_hours": 19,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "ағылшын тілі",
+      "қосымша",
+      "китайский"
+    ]
+  },
+  {
+    "id": 16,
+    "full_name": "Халелова Анель(куратор)",
+    "role": "teacher",
+    "weekly_hours": 13,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "қазақ тілі",
+      "қазақ әдебиеті",
+      "Ж.құзырет"
+    ]
+  },
+  {
+    "id": 17,
+    "full_name": "Бактыгулов Аманжол",
+    "role": "teacher",
+    "weekly_hours": 20,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "301",
+    "subjects": [
+      "қазақ тілі",
+      "қазақ әдебиеті",
+      "Абайтану"
+    ]
+  },
+  {
+    "id": 18,
+    "full_name": "Утенова Куралай",
+    "role": "teacher",
+    "weekly_hours": 18,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "311",
+    "subjects": [
+      "қазақ тілі",
+      "қазақ әдебиеті",
+      "Абайтану/"
+    ]
+  },
+  {
+    "id": 19,
+    "full_name": "Жомартова Айым Кайратқызы(куратор)",
+    "role": "teacher",
+    "weekly_hours": 18,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "қазақ тілі",
+      "қазақ әдебиеті",
+      "Абайтану"
+    ]
+  },
+  {
+    "id": 20,
+    "full_name": "Матигулова Гульсара Бактыбергеновна",
+    "role": "teacher",
+    "weekly_hours": 20,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "орыс тілі мен әдебиеті"
+    ]
+  },
+  {
+    "id": 21,
+    "full_name": "Гореева Альфия Махмудовна(AIS)(до обеда)",
+    "role": "teacher",
+    "weekly_hours": 15,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "орыс тілі мен әдебиеті"
+    ]
+  },
+  {
+    "id": 22,
+    "full_name": "Жадырасын Ернұр",
+    "role": "teacher",
+    "weekly_hours": 22,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "309",
+    "subjects": [
+      "география",
+      "қосымша/ҰБТ"
+    ]
+  },
+  {
+    "id": 24,
+    "full_name": "Караева Аружан",
+    "role": "teacher",
+    "weekly_hours": 18,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "210",
+    "subjects": [
+      "биология",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 25,
+    "full_name": "Қайырқұлов Нұрсұлтан Амангелдіұлы",
+    "role": "teacher",
+    "weekly_hours": 17,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "203",
+    "subjects": [
+      "биология",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 26,
+    "full_name": "Шарафадинова Айжан Мырзабекқызы",
+    "role": "teacher",
+    "weekly_hours": 3,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "биология",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 27,
+    "full_name": "Аділов Тлепберген Бекболұлы",
+    "role": "teacher",
+    "weekly_hours": 21,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "дене тәрбиесі",
+      "дене шынықтыру: спорттық ойындар"
+    ]
+  },
+  {
+    "id": 28,
+    "full_name": "Қарабай Айбат Нұрлыбайұлы",
+    "role": "teacher",
+    "weekly_hours": 12,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "дене тәрбиесі",
+      "дене шынықтыру: спорттық ойындар"
+    ]
+  },
+  {
+    "id": 29,
+    "full_name": "Назаров Дастан",
+    "role": "teacher",
+    "weekly_hours": 20,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "201",
+    "subjects": [
+      "химия",
+      "ҰБТ",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 30,
+    "full_name": "Аманғазы Сәнім",
+    "role": "teacher",
+    "weekly_hours": 21,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "211",
+    "subjects": [
+      "химия",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 31,
+    "full_name": "Қойшан Ырысжан Асқарбекқызы",
+    "role": "teacher",
+    "weekly_hours": 9,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "307",
+    "subjects": [
+      "көркем еңбек"
+    ]
+  },
+  {
+    "id": 32,
+    "full_name": "Қазиев Нұртлеу",
+    "role": "teacher",
+    "weekly_hours": 9,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "көркем еңбек"
+    ]
+  },
+  {
+    "id": 33,
+    "full_name": "Сарқытбаев Н.",
+    "role": "teacher",
+    "weekly_hours": 4,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "АӘД"
+    ]
+  },
+  {
+    "id": 34,
+    "full_name": "Иван Оралсын",
+    "role": "teacher",
+    "weekly_hours": 18,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "209",
+    "subjects": [
+      "қазақстан тарихы",
+      "дүниежүзі тарихы",
+      "құқық негіздері",
+      "ҰБТ құқық"
+    ]
+  },
+  {
+    "id": 35,
+    "full_name": "Ерлан Қуанович",
+    "role": "teacher",
+    "weekly_hours": 10,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "география",
+      "қосымша/ҰБТ"
+    ]
+  },
+  {
+    "id": 36,
+    "full_name": "Байдирахманова Б.С",
+    "role": "director",
+    "weekly_hours": 6,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "алгебра",
+      "геометрия",
+      "қосымша"
+    ]
+  },
+  {
+    "id": 37,
+    "full_name": "Жаулбаев А.З.",
+    "role": "teacher",
+    "weekly_hours": 3,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": "204",
+    "subjects": [
+      "профориентация"
+    ]
+  },
+  {
+    "id": 38,
+    "full_name": "Душманова А.Қ.",
+    "role": "teacher",
+    "weekly_hours": 4,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null,
+    "subjects": [
+      "психология"
+    ]
+  },
+  {
+    "id": 39,
+    "full_name": "Завхоз",
+    "role": "technical",
+    "subjects": [],
+    "weekly_hours": 0,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null
+  },
+  {
+    "id": 40,
+    "full_name": "Секретарь",
+    "role": "admin",
+    "subjects": [],
+    "weekly_hours": 0,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null
+  },
+  {
+    "id": 41,
+    "full_name": "Медсестра",
+    "role": "medical",
+    "subjects": [],
+    "weekly_hours": 0,
+    "telegram_id": null,
+    "whatsapp_phone": null,
+    "is_active": true,
+    "room_number": null
+  }
+]
