@@ -1,53 +1,28 @@
 import { useEffect, useState } from 'react'
-import { Users, ClipboardList, AlertTriangle, CheckCircle, RefreshCw, MessageSquare } from 'lucide-react'
 import { attendance as attendanceApi, tasks, messages } from '../api'
 import { format, formatDistanceToNow } from 'date-fns'
 import { ru } from 'date-fns/locale'
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
-
-function StatCard({ icon: Icon, label, value, sub, color = 'blue' }) {
-  const colors = {
-    blue:   'bg-blue-50 text-blue-600',
-    green:  'bg-green-50 text-green-600',
-    yellow: 'bg-yellow-50 text-yellow-600',
-    red:    'bg-red-50 text-red-600',
-  }
-  return (
-    <div className="card flex items-center gap-4">
-      <div className={`p-3 rounded-xl ${colors[color]}`}>
-        <Icon size={22} />
-      </div>
-      <div>
-        <p className="text-sm text-gray-500">{label}</p>
-        <p className="text-2xl font-bold text-gray-900">{value ?? '—'}</p>
-        {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
-      </div>
-    </div>
-  )
-}
+import { ResponsiveContainer, BarChart, Bar, XAxis, Tooltip } from 'recharts'
 
 export default function Dashboard() {
-  const [attSummary, setAttSummary]  = useState(null)
-  const [taskStats, setTaskStats]    = useState(null)
+  const [attSummary, setAttSummary]  = useState({ total_present: 0, total_absent: 0, classes_reported: 0 })
+  const [taskStats, setTaskStats]    = useState({ todo: 0, urgent: 0 })
+  const [msgStats, setMsgStats]      = useState({ today: 0, needs_review: 0 })
   const [chartData, setChartData]    = useState([])
-  const [msgStats, setMsgStats]      = useState(null)
-  const today = format(new Date(), 'd MMMM yyyy', { locale: ru })
 
   const load = () => {
-    attendanceApi.list().then(r => setAttSummary(r.data.summary || null)).catch(() => {})
+    attendanceApi.list().then(r => setAttSummary(r.data.summary || { total_present: 0, total_absent: 0, classes_reported: 0 })).catch(() => {})
 
     tasks.list({ limit: 200 }).then(r => {
       const all = r.data
       setTaskStats({
-        total:  all.length,
         todo:   all.filter(t => t.status === 'todo').length,
         urgent: all.filter(t => t.priority === 'urgent' && t.status !== 'done').length,
-        done:   all.filter(t => t.status === 'done').length,
       })
     }).catch(() => {})
 
     attendanceApi.list().then(r => {
-      setChartData((r.data.records || []).slice(0, 13).map(a => ({
+      setChartData((r.data.records || []).slice(0, 7).map(a => ({
         name: a.class_name,
         present: a.present || 0,
         absent:  a.absent  || 0,
@@ -60,71 +35,118 @@ export default function Dashboard() {
   useEffect(() => { load() }, [])
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Дашборд</h1>
-          <p className="text-sm text-gray-500">{today}</p>
-        </div>
-        <button onClick={load} className="btn-secondary text-sm flex items-center gap-1.5">
-          <RefreshCw size={14} />
-          Обновить
-        </button>
-      </div>
-
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          icon={Users} label="Присутствует" color="green"
-          value={attSummary?.total_present}
-          sub={`Классов: ${attSummary?.classes_reported ?? 0}`}
-        />
-        <StatCard
-          icon={AlertTriangle} label="Отсутствует" color="yellow"
-          value={attSummary?.total_absent}
-          sub="учеников"
-        />
-        <StatCard
-          icon={ClipboardList} label="Задач в работе" color="blue"
-          value={taskStats?.todo}
-          sub={`Срочных: ${taskStats?.urgent ?? 0}`}
-        />
-        <StatCard
-          icon={MessageSquare} label="WhatsApp сегодня" color="blue"
-          value={msgStats?.today}
-          sub={msgStats?.needs_review ? `На проверке: ${msgStats.needs_review}` : undefined}
-        />
-      </div>
-
-      {/* Review queue alert (UC-72) */}
+    <>
+      {/* Needs Review Alert Banner */}
       {msgStats?.needs_review > 0 && <ReviewAlert count={msgStats.needs_review} onResolved={load} />}
 
-      {/* Attendance chart */}
-      {chartData.length > 0 && (
-        <div className="card">
-          <h2 className="text-base font-semibold text-gray-800 mb-4">Посещаемость по классам</h2>
-          <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={chartData} margin={{ top: 0, right: 10, left: -10, bottom: 0 }}>
-              <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-              <YAxis tick={{ fontSize: 11 }} />
-              <Tooltip />
-              <Bar dataKey="present" name="Присутствуют" fill="#22C55E" radius={[4,4,0,0]} />
-              <Bar dataKey="absent"  name="Отсутствуют"  fill="#F87171" radius={[4,4,0,0]} />
-            </BarChart>
-          </ResponsiveContainer>
+      {/* Stat Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-outline-variant/15 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-24 h-24 bg-tertiary-container/20 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+          <div className="flex justify-between items-start mb-4 relative z-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Присутствуют сегодня</span>
+            <span className="material-symbols-outlined text-tertiary" data-icon="how_to_reg">how_to_reg</span>
+          </div>
+          <div className="relative z-10">
+            <h4 className="text-3xl font-black tracking-tighter text-on-surface">{attSummary?.total_present || 0}</h4>
+            <p className="text-sm text-tertiary mt-1 font-medium flex items-center">
+              <span className="material-symbols-outlined text-[16px] mr-1" data-icon="trending_up">trending_up</span> Классов: {attSummary?.classes_reported || 0}
+            </p>
+          </div>
         </div>
-      )}
-
-      <div className="grid lg:grid-cols-2 gap-5">
-        <WAFeed />
-        <RecentTasks />
+        <div className="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-outline-variant/15 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-24 h-24 bg-error-container/10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+          <div className="flex justify-between items-start mb-4 relative z-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Отсутствуют</span>
+            <span className="material-symbols-outlined text-error" data-icon="person_off">person_off</span>
+          </div>
+          <div className="relative z-10">
+            <h4 className="text-3xl font-black tracking-tighter text-on-surface">{attSummary?.total_absent || 0}</h4>
+            <p className="text-sm text-error mt-1 font-medium flex items-center">
+              <span className="material-symbols-outlined text-[16px] mr-1" data-icon="trending_up">trending_up</span> учеников
+            </p>
+          </div>
+        </div>
+        <div className="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-outline-variant/15 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-24 h-24 bg-primary-container/10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+          <div className="flex justify-between items-start mb-4 relative z-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Задачи в процессе</span>
+            <span className="material-symbols-outlined text-primary" data-icon="pending_actions">pending_actions</span>
+          </div>
+          <div className="relative z-10">
+            <h4 className="text-3xl font-black tracking-tighter text-on-surface">{taskStats?.todo || 0}</h4>
+            <p className="text-sm text-on-surface-variant mt-1 font-medium flex items-center">
+              <span className="material-symbols-outlined text-[16px] mr-1" data-icon="schedule">schedule</span> Срочных: {taskStats?.urgent || 0}
+            </p>
+          </div>
+        </div>
+        <div className="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-outline-variant/15 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-24 h-24 bg-tertiary-fixed-dim/20 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+          <div className="flex justify-between items-start mb-4 relative z-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">WhatsApp сегодня</span>
+            <span className="material-symbols-outlined text-tertiary-dim" data-icon="chat">chat</span>
+          </div>
+          <div className="relative z-10">
+            <h4 className="text-3xl font-black tracking-tighter text-on-surface">{msgStats?.today || 0}</h4>
+            <p className="text-sm text-tertiary-dim mt-1 font-medium flex items-center">
+              <span className="material-symbols-outlined text-[16px] mr-1" data-icon="mark_chat_read">mark_chat_read</span> На проверке: {msgStats?.needs_review || 0}
+            </p>
+          </div>
+        </div>
       </div>
-    </div>
+
+      {/* Main Split Content */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        {/* Left Column (Chart & Tasks) */}
+        <div className="xl:col-span-2 space-y-8">
+          
+          {/* Attendance Chart Card */}
+          <div className="bg-surface-container-lowest rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-outline-variant/15">
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <h3 className="text-lg font-bold text-on-surface tracking-tight">Обзор посещаемости классов</h3>
+                <p className="text-sm text-on-surface-variant mt-1">Ежедневная статистика по параллелям</p>
+              </div>
+              <button onClick={load} className="text-sm font-semibold text-primary hover:text-primary-dim flex items-center">
+                Обновить данные <span className="material-symbols-outlined text-[18px] ml-1" data-icon="refresh">refresh</span>
+              </button>
+            </div>
+            
+            {/* Recharts Bar Chart replacing pseudo HTML chart */}
+            <div className="h-64 relative font-inter">
+              {chartData.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={chartData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#8e9eb7' }} axisLine={false} tickLine={false} />
+                    <Tooltip cursor={{fill: '#f8f9ff'}} contentStyle={{borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(5,52,92,0.08)'}} />
+                    <Bar dataKey="present" name="Присутствуют" fill="url(#grad1)" radius={[4,4,0,0]} />
+                    <defs>
+                      <linearGradient id="grad1" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stopColor="#8c88fd" stopOpacity={0.8}/>
+                        <stop offset="100%" stopColor="#5450c1" />
+                      </linearGradient>
+                    </defs>
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="flex items-center justify-center h-full text-sm text-on-surface-variant">Нет данных для графика</div>
+              )}
+            </div>
+          </div>
+
+          <RecentTasks />
+        </div>
+
+        {/* Right Column (WhatsApp Feed) */}
+        <div className="xl:col-span-1">
+          <WAFeed />
+        </div>
+      </div>
+    </>
   )
 }
 
-// ─── Review queue (UC-72) ──────────────────────────────────────────────────
-
+// ─── Review queue ──────────────────────────────────────────────────────────
 function ReviewAlert({ count, onResolved }) {
   const [open, setOpen] = useState(false)
   const [items, setItems] = useState([])
@@ -141,149 +163,161 @@ function ReviewAlert({ count, onResolved }) {
 
   if (!open) {
     return (
-      <div
-        className="card cursor-pointer border-yellow-300 border bg-yellow-50 flex items-center gap-3"
-        onClick={() => { setOpen(true); load() }}
-      >
-        <AlertTriangle size={20} className="text-yellow-600 shrink-0" />
-        <p className="text-sm font-medium text-yellow-800">
-          {count} сообщений требуют проверки — нажмите для просмотра
-        </p>
+      <div onClick={() => { setOpen(true); load() }} className="cursor-pointer bg-error-container/10 border border-error-container/30 rounded-xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0 hover:bg-error-container/20 transition-colors">
+        <div className="flex items-start space-x-4">
+          <div className="p-2 bg-error-container text-on-error rounded-lg mt-0.5">
+            <span className="material-symbols-outlined" data-icon="error">error</span>
+          </div>
+          <div>
+            <h3 className="text-error-dim font-bold text-lg tracking-tight">{count} пунктов требуют проверки</h3>
+            <p className="text-sm text-error-dim/80 mt-1">Необработанные сообщения от AI-Завуча.</p>
+          </div>
+        </div>
+        <button className="bg-surface-container-lowest text-error-dim px-4 py-2 rounded-lg border border-error-container/30 font-semibold text-sm shadow-sm transition-colors">
+          Проверить сейчас
+        </button>
       </div>
     )
   }
 
   return (
-    <div className="card border-yellow-300 border space-y-3">
-      <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-yellow-800 flex items-center gap-2">
-          <AlertTriangle size={18} />
-          Очередь проверки ({items.length})
+    <div className="bg-error-container/5 border border-error-container/30 rounded-xl p-5 space-y-4">
+      <div className="flex justify-between items-center mb-2">
+        <h3 className="text-error-dim font-bold text-lg tracking-tight flex items-center gap-2">
+           <span className="material-symbols-outlined" data-icon="error">error</span>
+           Очередь проверки ({items.length})
         </h3>
-        <button onClick={() => setOpen(false)} className="text-gray-400 text-xs hover:text-gray-600">Скрыть</button>
+        <button onClick={() => setOpen(false)} className="text-sm font-semibold text-error-dim hover:opacity-70">Скрыть</button>
       </div>
-      {items.length === 0 && <p className="text-sm text-gray-400">Нет элементов</p>}
-      {items.map(m => (
-        <div key={m.id} className="border border-yellow-200 rounded-lg p-3 bg-white space-y-1">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="text-xs text-gray-400">{m.sender_name} · {m.category} · {m.confidence ? `${(m.confidence*100).toFixed(0)}%` : ''}</p>
-              <p className="text-sm text-gray-800 mt-0.5">«{m.content}»</p>
-              {m.review_note && <p className="text-xs text-yellow-700 mt-0.5">⚠️ {m.review_note}</p>}
+      {items.length === 0 && <p className="text-sm text-error-dim/80">Нет элементов</p>}
+      <div className="space-y-3">
+        {items.map(m => (
+          <div key={m.id} className="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-error-container/30 border-l-4 border-l-error">
+            <div className="flex justify-between items-start mb-2">
+              <h5 className="text-sm font-bold text-on-surface">{m.sender_name || m.sender_phone}</h5>
+              <span className="text-[10px] text-on-surface-variant font-medium opacity-50">{m.category}</span>
+            </div>
+            <p className="text-xs text-on-surface-variant italic mb-3">"{m.content}"</p>
+            {m.review_note && <p className="text-xs text-error-dim mb-3">⚠️ {m.review_note}</p>}
+            <div className="flex space-x-2">
+              <button onClick={() => resolve(m.id, 'processed')} className="flex-1 bg-surface-container text-primary-dim text-xs font-bold py-1.5 rounded-md hover:bg-surface-variant transition-colors">✓ Обработать</button>
+              <button onClick={() => resolve(m.id, 'irrelevant')} className="px-3 bg-surface-container text-on-surface-variant text-xs font-bold py-1.5 rounded-md hover:bg-surface-variant transition-colors">Игнорировать</button>
             </div>
           </div>
-          <div className="flex gap-2 mt-2">
-            <button onClick={() => resolve(m.id, 'processed')} className="btn-primary text-xs py-1 px-2">✓ Обработано</button>
-            <button onClick={() => resolve(m.id, 'irrelevant')} className="btn-secondary text-xs py-1 px-2">Игнорировать</button>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   )
 }
 
-// ─── WhatsApp message feed (UC-26) ────────────────────────────────────────────
-
-const CATEGORY_COLORS = {
-  ATTENDANCE:      'badge-green',
-  CORRECTION:      'badge-blue',
-  INCIDENT:        'badge-red',
-  TEACHER_ABSENCE: 'badge-yellow',
-  TASK_DONE:       'badge-green',
-  REQUEST:         'badge-gray',
-  IRRELEVANT:      'badge-gray',
-}
-
-const STATUS_ICONS = {
-  processed:    '✅',
-  needs_review: '⚠️',
-  ambiguous:    '❓',
-  duplicate:    '🔁',
-  error:        '❌',
-  irrelevant:   '—',
-  media:        '📎',
-}
-
+// ─── WhatsApp message feed ────────────────────────────────────────────
 function WAFeed() {
   const [feed, setFeed] = useState([])
-  const [loading, setLoading] = useState(false)
 
-  const load = () => {
-    setLoading(true)
-    messages.list({ limit: 20 }).then(r => setFeed(r.data)).finally(() => setLoading(false))
-  }
-
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    messages.list({ limit: 20 }).then(r => setFeed(r.data)).catch(() => {})
+  }, [])
 
   return (
-    <div className="card">
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="text-base font-semibold text-gray-800 flex items-center gap-2">
-          <MessageSquare size={16} className="text-green-500" />
-          WhatsApp лента
-        </h2>
-        <button onClick={load} className="p-1 rounded text-gray-400 hover:text-gray-600">
-          <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-        </button>
+    <div className="bg-surface-container-low rounded-2xl p-6 h-[calc(100vh-12rem)] flex flex-col sticky top-32 border border-outline-variant/15">
+      <div className="flex justify-between items-center mb-6">
+        <div className="flex items-center space-x-2">
+          <div className="w-8 h-8 bg-[#25D366] rounded-full flex items-center justify-center text-white">
+            <span className="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+          </div>
+          <h3 className="text-lg font-bold text-on-surface tracking-tight">Живая лента</h3>
+        </div>
+        <span className="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">В реальном времени</span>
       </div>
 
-      <div className="space-y-2 max-h-72 overflow-y-auto">
-        {feed.length === 0 && <p className="text-sm text-gray-400 text-center py-6">Нет сообщений</p>}
-        {feed.map(m => (
-          <div key={m.id} className={`rounded-lg px-3 py-2 text-xs ${m.status === 'needs_review' || m.status === 'ambiguous' ? 'bg-yellow-50' : 'bg-gray-50'}`}>
-            <div className="flex items-center justify-between gap-2 mb-0.5">
-              <span className="font-medium text-gray-700 truncate">{m.sender_name || m.sender_phone}</span>
-              <div className="flex items-center gap-1 shrink-0">
-                {m.category && m.category !== 'IRRELEVANT' && (
-                  <span className={`badge text-[10px] py-0 px-1.5 ${CATEGORY_COLORS[m.category] || 'badge-gray'}`}>{m.category}</span>
-                )}
-                <span title={m.status}>{STATUS_ICONS[m.status] || ''}</span>
-                <span className="text-gray-300">
+      <div className="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar">
+        {feed.length === 0 && <p className="text-sm text-on-surface-variant text-center py-6">Нет сообщений</p>}
+        {feed.map(m => {
+          let styleClasses = "border-outline-variant/15";
+          let icon = "robot_2";
+          let statusText = "Обработано AI";
+          
+          if (m.status === 'needs_review' || m.status === 'ambiguous') {
+             styleClasses = "border-error-container/30 border-l-4 border-l-error";
+             icon = "error";
+             statusText = "Требует проверки";
+          } else if (m.category !== 'IRRELEVANT') {
+             styleClasses = "border-tertiary-container/50 border-l-4 border-l-tertiary";
+             icon = "robot_2";
+             statusText = `AI записал: ${m.category}`;
+          }
+
+          return (
+            <div key={m.id} className={`bg-surface-container-lowest p-4 rounded-xl shadow-sm border ${styleClasses}`}>
+              <div className="flex justify-between items-start mb-2">
+                <h5 className="text-sm font-bold text-on-surface truncate pr-2" title={m.sender_name || m.sender_phone}>{m.sender_name || m.sender_phone}</h5>
+                <span className="text-[10px] text-on-surface-variant font-medium shrink-0">
                   {m.received_at ? formatDistanceToNow(new Date(m.received_at), { locale: ru, addSuffix: true }) : ''}
                 </span>
               </div>
+              <p className="text-xs text-on-surface-variant italic mb-2 line-clamp-2">"{m.content}"</p>
+              
+              <div className="bg-surface-container/50 px-3 py-2 rounded-lg flex items-center space-x-2">
+                <span className="material-symbols-outlined text-primary-dim text-[14px]" data-icon={icon}>{icon}</span>
+                <span className="text-xs text-primary-dim font-semibold">{statusText}</span>
+              </div>
             </div>
-            <p className="text-gray-600 line-clamp-2">{m.content}</p>
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   )
 }
 
 // ─── Recent tasks ─────────────────────────────────────────────────────────────
-
 function RecentTasks() {
   const [items, setItems] = useState([])
   useEffect(() => {
     tasks.list({ limit: 8 }).then(r => setItems(r.data)).catch(() => {})
   }, [])
 
-  const PRIORITY_BADGES = { urgent: 'badge-red', high: 'badge-yellow', normal: 'badge-blue' }
-  const STATUS_BADGES   = { todo: 'badge-gray', in_progress: 'badge-yellow', done: 'badge-green' }
-  const STATUS_LABELS   = { todo: 'Новая', in_progress: 'В работе', done: 'Готово' }
+  const getPriorityInfo = (t) => {
+    if (t.priority === 'urgent') return { class: 'bg-error-container/10 text-error-dim', label: 'Срочно', iconClass: 'bg-error-container/20 text-error-dim', icon: 'priority_high' }
+    if (t.priority === 'high') return { class: 'bg-error-container/10 text-error-dim', label: 'Высокий', iconClass: 'bg-surface-container-high text-primary', icon: 'description' }
+    return { class: 'bg-surface-variant text-on-surface-variant', label: 'Нормальный', iconClass: 'bg-tertiary-container/30 text-tertiary', icon: 'check_circle' }
+  }
+
+  const STATUS_LABELS = { todo: 'Новая', in_progress: 'Ожидает', done: 'Готово' }
 
   return (
-    <div className="card">
-      <h2 className="text-base font-semibold text-gray-800 mb-3">Последние задачи</h2>
-      <div className="space-y-2">
-        {items.length === 0 && <p className="text-sm text-gray-400 text-center py-6">Нет задач</p>}
-        {items.map(t => (
-          <div key={t.id} className="flex items-start justify-between gap-2 py-2 border-b border-gray-50 last:border-0">
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-gray-800 truncate">{t.title}</p>
-              <p className="text-xs text-gray-400">{t.assignee_name || 'Не назначено'}</p>
-            </div>
-            <div className="flex gap-1 shrink-0">
-              <span className={`badge ${PRIORITY_BADGES[t.priority] || 'badge-gray'} text-[10px]`}>
-                {t.priority === 'urgent' ? 'Срочно' : t.priority === 'high' ? 'Высокий' : ''}
+    <div className="bg-surface-container-lowest rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-outline-variant/15">
+      <div className="flex justify-between items-center mb-6">
+        <h3 className="text-lg font-bold text-on-surface tracking-tight">Последние задачи</h3>
+        <button className="p-2 hover:bg-surface-container rounded-full text-on-surface-variant transition-colors">
+          <span className="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+        </button>
+      </div>
+
+      <div className="space-y-4">
+        {items.length === 0 && <p className="text-sm text-on-surface-variant py-6">Нет задач</p>}
+        {items.map(t => {
+          const info = getPriorityInfo(t);
+          return (
+            <div key={t.id} className="flex items-center justify-between p-4 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+              <div className="flex items-center space-x-4 min-w-0 pr-2">
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${info.iconClass}`}>
+                  <span className="material-symbols-outlined text-[20px]" data-icon={info.icon}>{info.icon}</span>
+                </div>
+                <div className="min-w-0">
+                  <h4 className={`text-sm font-bold text-on-surface truncate ${t.status === 'done' ? 'line-through text-on-surface-variant/70' : ''}`}>
+                    {t.title}
+                  </h4>
+                  <p className="text-xs text-on-surface-variant mt-0.5 truncate">
+                    {t.assignee_name || 'Не назначено'} • {STATUS_LABELS[t.status] || t.status}
+                  </p>
+                </div>
+              </div>
+              <span className={`px-3 py-1 flex-shrink-0 text-xs font-bold rounded-full ${info.class}`}>
+                {info.label}
               </span>
-              <span className={`badge ${STATUS_BADGES[t.status] || 'badge-gray'} text-[10px]`}>
-                {STATUS_LABELS[t.status] || t.status}
-              </span>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   )

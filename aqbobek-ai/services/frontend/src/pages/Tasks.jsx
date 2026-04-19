@@ -1,35 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Plus, RefreshCw, Filter } from 'lucide-react'
 import { tasks, employees } from '../api'
 import { format } from 'date-fns'
+import { ru } from 'date-fns/locale'
 
 const STATUS_OPTIONS = [
-  { value: '', label: 'Все статусы' },
-  { value: 'todo', label: 'Новые' },
-  { value: 'in_progress', label: 'В работе' },
+  { value: '', label: 'Статус: Все' },
+  { value: 'todo', label: 'Новая' },
+  { value: 'in_progress', label: 'В процессе' },
   { value: 'done', label: 'Готово' },
 ]
-
-const PRIORITY_COLORS = {
-  urgent: 'border-l-4 border-red-500',
-  high:   'border-l-4 border-yellow-400',
-  normal: 'border-l-4 border-blue-300',
-}
-
-const PRIORITY_LABELS = { urgent: 'Срочно', high: 'Высокий', normal: 'Обычный' }
-const PRIORITY_BADGES = {
-  urgent: 'badge-red',
-  high:   'badge-yellow',
-  normal: 'badge-blue',
-}
-
-const STATUS_BADGES = {
-  todo:        { cls: 'badge-gray',   label: 'Новая' },
-  in_progress: { cls: 'badge-yellow', label: 'В работе' },
-  done:        { cls: 'badge-green',  label: 'Готово' },
-}
-
-const SOURCE_LABELS = { whatsapp: '💬 WA', voice: '🎤 Voice', manual: '✏️ Manual' }
 
 export default function Tasks() {
   const [items, setItems] = useState([])
@@ -57,25 +36,32 @@ export default function Tasks() {
   }
 
   return (
-    <div className="space-y-5">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="text-2xl font-bold text-gray-900">Задачи</h1>
-        <div className="flex items-center gap-2">
-          <select
-            value={filter}
-            onChange={e => setFilter(e.target.value)}
-            className="text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none"
-          >
-            {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-          </select>
-          <button onClick={load} className="btn-secondary flex items-center gap-1.5 text-sm">
-            <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
-          </button>
-          <button onClick={() => setShowNew(true)} className="btn-primary flex items-center gap-1.5 text-sm">
-            <Plus size={15} />
-            Новая задача
+    <>
+      {/* Actions & Filters Bar */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 space-y-4 md:space-y-0 relative z-10">
+        <div className="flex flex-wrap gap-3">
+          {/* Status Filter */}
+          <div className="relative">
+            <select
+              value={filter}
+              onChange={e => setFilter(e.target.value)}
+              className="appearance-none bg-surface-container-lowest text-on-surface text-sm font-medium py-2.5 pl-4 pr-10 rounded-lg shadow-[0_4px_12px_-4px_rgba(5,52,92,0.06)] border border-outline-variant/15 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+            >
+              {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+            </select>
+            <span className="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+          </div>
+          <button onClick={load} className="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-lg bg-surface-container-lowest border border-outline-variant/15 shadow-[0_4px_12px_-4px_rgba(5,52,92,0.06)]">
+             <span className={`material-symbols-outlined ${loading ? 'animate-spin' : ''}`} data-icon="refresh">refresh</span>
           </button>
         </div>
+        <button 
+          onClick={() => setShowNew(true)}
+          className="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-[0_8px_16px_-6px_rgba(84,80,193,0.4)] hover:shadow-[0_12px_20px_-8px_rgba(84,80,193,0.5)] transition-all flex items-center"
+        >
+          <span className="material-symbols-outlined mr-2 text-sm" data-icon="add">add</span>
+          Новая задача
+        </button>
       </div>
 
       {showNew && (
@@ -86,59 +72,77 @@ export default function Tasks() {
         />
       )}
 
-      <div className="space-y-3">
-        {items.length === 0 && !loading && (
-          <div className="card text-center py-10 text-gray-400">Задач не найдено</div>
-        )}
+      {/* Task Grid */}
+      {items.length === 0 && !loading && (
+        <div className="text-center py-12 text-on-surface-variant text-sm">Нет задач</div>
+      )}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map(t => (
           <TaskCard key={t.id} task={t} onStatusChange={changeStatus} />
         ))}
       </div>
-    </div>
+    </>
   )
 }
 
 function TaskCard({ task: t, onStatusChange }) {
+  const isUrgent = t.priority === 'urgent';
+  const isHigh = t.priority === 'high';
+  const isNormal = t.priority === 'normal';
+
+  let cardClasses = "bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_20px_-8px_rgba(5,52,92,0.05)] flex flex-col h-full border border-outline-variant/10";
+  let badgeClasses = "text-secondary-dim bg-secondary-container/50";
+  let priorityLabel = "Нормальный";
+  
+  if (isUrgent) {
+    cardClasses = "bg-error-container/10 rounded-xl p-6 relative border border-error-container/30 shadow-[0_12px_24px_-8px_rgba(249,115,134,0.15)] flex flex-col h-full";
+    badgeClasses = "text-on-error-container bg-error-container/20";
+    priorityLabel = "Срочно";
+  } else if (isHigh) {
+    badgeClasses = "text-[#005a3c] bg-tertiary-container/30";
+    priorityLabel = "Высокий приоритет";
+  }
+
   return (
-    <div className={`card ${PRIORITY_COLORS[t.priority] || ''}`}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className={`badge ${PRIORITY_BADGES[t.priority] || 'badge-gray'}`}>
-              {PRIORITY_LABELS[t.priority] || t.priority}
-            </span>
-            <span className={`badge ${STATUS_BADGES[t.status]?.cls || 'badge-gray'}`}>
-              {STATUS_BADGES[t.status]?.label || t.status}
-            </span>
-            {t.source && (
-              <span className="text-xs text-gray-400">{SOURCE_LABELS[t.source] || t.source}</span>
-            )}
-          </div>
-
-          <h3 className="font-medium text-gray-900">{t.title}</h3>
-
-          {t.description && (
-            <p className="text-sm text-gray-500 mt-1 line-clamp-2">{t.description}</p>
-          )}
-
-          <div className="flex items-center gap-4 mt-2 text-xs text-gray-400">
-            {t.assignee_name && <span>👤 {t.assignee_name}</span>}
-            {t.deadline && <span>📅 {t.deadline}</span>}
-            {t.incident_type && <span>🔧 {t.incident_type}</span>}
-            <span>{t.created_at ? format(new Date(t.created_at), 'dd.MM HH:mm') : ''}</span>
-          </div>
+    <div className={cardClasses}>
+      <div className="flex justify-between items-start mb-4">
+        <div>
+          <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full inline-block mb-3 ${badgeClasses}`}>
+            {priorityLabel}
+          </span>
+          <h3 className={`text-base font-bold text-on-surface leading-tight ${isUrgent ? 'text-xl' : ''}`}>
+            {t.title}
+            {t.status === 'done' && <span className="ml-2 text-tertiary">✓</span>}
+          </h3>
         </div>
-
-        {/* Quick status change */}
-        <select
-          value={t.status}
-          onChange={e => onStatusChange(t.id, e.target.value)}
-          className="shrink-0 text-xs border border-gray-200 rounded-lg px-2 py-1 focus:outline-none"
-        >
-          <option value="todo">Новая</option>
-          <option value="in_progress">В работе</option>
-          <option value="done">Готово</option>
-        </select>
+      </div>
+      <p className="text-xs text-on-surface-variant mb-6 flex-grow line-clamp-3">
+        {t.description || <span className="italic opacity-50">Нет описания</span>}
+      </p>
+      <div className="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
+        <div className="flex items-center">
+          <div className="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center mr-2 text-[10px] font-bold text-primary">
+            {t.assignee_name ? t.assignee_name.substring(0, 2).toUpperCase() : '?'}
+          </div>
+          <span className="text-[11px] font-medium text-on-surface-variant">{t.assignee_name || 'Не назначено'}</span>
+        </div>
+        <div className="flex items-center space-x-2">
+          {t.deadline && (
+             <div className={`flex items-center text-[11px] font-medium ${isUrgent ? 'text-error-dim' : 'text-on-surface-variant'}`}>
+               <span className="material-symbols-outlined text-sm mr-1" data-icon="calendar_today">calendar_today</span>
+               {format(new Date(t.deadline), 'dd MMM', { locale: ru })}
+             </div>
+          )}
+          <select
+            value={t.status}
+            onChange={e => onStatusChange(t.id, e.target.value)}
+            className="appearance-none bg-surface-container-lowest text-xs font-semibold text-on-surface py-1.5 pl-3 pr-6 rounded-full border border-outline-variant/20 shadow-sm focus:outline-none focus:ring-1 focus:ring-primary/30 cursor-pointer"
+          >
+            <option value="todo">Новая</option>
+            <option value="in_progress">В процессе</option>
+            <option value="done">Готово</option>
+          </select>
+        </div>
       </div>
     </div>
   )
@@ -164,55 +168,82 @@ function NewTaskForm({ employees, onSaved, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit} className="card space-y-3">
-      <h2 className="font-semibold text-gray-800">Новая задача</h2>
-      <input
-        required
-        placeholder="Название задачи"
-        value={form.title}
-        onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-        className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
-      />
-      <textarea
-        placeholder="Описание (необязательно)"
-        value={form.description}
-        onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-        rows={2}
-        className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
-      />
-      <div className="grid grid-cols-3 gap-3">
-        <select
-          value={form.assignee_id}
-          onChange={e => setForm(f => ({ ...f, assignee_id: e.target.value }))}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none"
-        >
-          <option value="">Исполнитель...</option>
-          {employees.map(e => (
-            <option key={e.id} value={e.id}>{e.full_name}</option>
-          ))}
-        </select>
-        <select
-          value={form.priority}
-          onChange={e => setForm(f => ({ ...f, priority: e.target.value }))}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none"
-        >
-          <option value="normal">Обычный</option>
-          <option value="high">Высокий</option>
-          <option value="urgent">Срочно</option>
-        </select>
-        <input
-          type="date"
-          value={form.deadline}
-          onChange={e => setForm(f => ({ ...f, deadline: e.target.value }))}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none"
-        />
-      </div>
-      <div className="flex gap-2 justify-end">
-        <button type="button" onClick={onCancel} className="btn-secondary text-sm">Отмена</button>
-        <button type="submit" disabled={saving} className="btn-primary text-sm">
-          {saving ? 'Создание...' : 'Создать'}
-        </button>
-      </div>
-    </form>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-slate-900/40 backdrop-blur-sm">
+      <form onSubmit={submit} className="bg-surface-container-lowest w-full max-w-lg rounded-2xl shadow-[0_24px_48px_-12px_rgba(5,52,92,0.15)] overflow-hidden flex flex-col border border-outline-variant/10">
+        <div className="px-6 py-5 border-b border-outline-variant/10 flex justify-between items-center bg-surface/50">
+          <h3 className="text-lg font-bold text-on-surface">Создать новую задачу</h3>
+          <button type="button" onClick={onCancel} className="text-on-surface-variant hover:text-on-surface transition-colors p-1 rounded-full hover:bg-surface-container-high">
+            <span className="material-symbols-outlined" data-icon="close">close</span>
+          </button>
+        </div>
+        <div className="p-6 space-y-5">
+          <div>
+            <label className="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Название задачи</label>
+            <input
+              required
+              value={form.title}
+              onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
+              className="w-full bg-surface-container-low border-b border-outline rounded-t-md px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-surface-container-highest transition-colors placeholder-on-surface-variant/50" 
+              placeholder="Напр., Проверить оценки за 3 квартал" 
+              type="text"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Описание</label>
+            <textarea
+              value={form.description}
+              onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
+              className="w-full bg-surface-container-low border-b border-outline rounded-t-md px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-surface-container-highest transition-colors placeholder-on-surface-variant/50 resize-none h-24" 
+              placeholder="Кратко опишите задачу..."
+            ></textarea>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Исполнитель</label>
+              <select
+                value={form.assignee_id}
+                onChange={e => setForm(f => ({ ...f, assignee_id: e.target.value }))}
+                className="w-full bg-surface-container-low border-b border-outline rounded-t-md px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-surface-container-highest transition-colors appearance-none"
+              >
+                <option value="">Выберите...</option>
+                {employees.map(e => (
+                  <option key={e.id} value={e.id}>{e.full_name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Крайний срок</label>
+              <input
+                type="date"
+                value={form.deadline}
+                onChange={e => setForm(f => ({ ...f, deadline: e.target.value }))}
+                className="w-full bg-surface-container-low border-b border-outline rounded-t-md px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-surface-container-highest transition-colors"
+                title="deadline"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Приоритет</label>
+            <div className="flex space-x-3">
+              <label className={`flex-1 text-center py-2 px-3 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${form.priority === 'normal' ? 'border-outline-variant text-[#05345c] bg-surface-container-low' : 'border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low'}`}>
+                <input className="sr-only" name="priority" type="radio" checked={form.priority === 'normal'} onChange={() => setForm(f => ({ ...f, priority: 'normal' }))}/> Нормальный
+              </label>
+              <label className={`flex-1 text-center py-2 px-3 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${form.priority === 'high' ? 'border-tertiary-container text-[#005a3c] bg-tertiary-container/10' : 'border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low'}`}>
+                <input className="sr-only" name="priority" type="radio" checked={form.priority === 'high'} onChange={() => setForm(f => ({ ...f, priority: 'high' }))}/> Высокий
+              </label>
+              <label className={`flex-1 text-center py-2 px-3 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${form.priority === 'urgent' ? 'border-error-container/50 text-error-dim bg-error-container/10' : 'border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low'}`}>
+                <input className="sr-only" name="priority" type="radio" checked={form.priority === 'urgent'} onChange={() => setForm(f => ({ ...f, priority: 'urgent' }))}/> Срочно
+              </label>
+            </div>
+          </div>
+        </div>
+        <div className="px-6 py-4 border-t border-outline-variant/10 bg-surface/50 flex justify-end space-x-3">
+          <button type="button" onClick={onCancel} className="px-5 py-2 text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Отмена</button>
+          <button type="submit" disabled={saving} className="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-2 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all disabled:opacity-50">
+            {saving ? 'Создание...' : 'Создать задачу'}
+          </button>
+        </div>
+      </form>
+    </div>
   )
 }

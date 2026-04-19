@@ -1,53 +1,21 @@
 import { useState, useRef, useEffect } from 'react'
-import { Mic, Send, BookOpen, StopCircle, CheckCircle, Loader } from 'lucide-react'
-import { voice, rag, tasks, employees } from '../api'
-
-const TABS = [
-  { id: 'voice', label: '🎤 Голосовые задачи', icon: Mic },
-  { id: 'rag',   label: '📋 Законодательство', icon: BookOpen },
-]
+import { voice, rag, employees } from '../api'
 
 export default function AIAssistant() {
-  const [tab, setTab] = useState('voice')
-
-  return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-gray-900">AI Ассистент</h1>
-
-      <div className="flex gap-2 border-b border-gray-200 pb-0">
-        {TABS.map(t => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              tab === t.id
-                ? 'border-primary text-primary'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      {tab === 'voice' && <VoiceTasksTab />}
-      {tab === 'rag'   && <RAGTab />}
-    </div>
-  )
-}
-
-// ─── VOICE TASKS ─────────────────────────────────────────────────────────────
-
-function VoiceTasksTab() {
+  const [messages, setMessages] = useState([
+    {
+      role: 'assistant',
+      text: 'Здравствуйте! Я AI-Завуч. Вы можете задать мне вопрос по законодательству или надиктовать голосовую задачу для автоматического распределения.',
+      type: 'text'
+    }
+  ])
+  const [input, setInput] = useState('')
+  const [loading, setLoading] = useState(false)
   const [recording, setRecording] = useState(false)
-  const [processing, setProcessing] = useState(false)
-  const [transcript, setTranscript] = useState('')
-  const [extractedTasks, setExtractedTasks] = useState([])
-  const [savedIds, setSavedIds] = useState([])
-  const [textInput, setTextInput] = useState('')
   const [empList, setEmpList] = useState([])
-  const [error, setError] = useState('')
-
+  const [simplify, setSimplify] = useState(false)
+  
+  const bottomRef = useRef(null)
   const mediaRef = useRef(null)
   const chunksRef = useRef([])
 
@@ -55,8 +23,42 @@ function VoiceTasksTab() {
     employees.list().then(r => setEmpList(r.data)).catch(() => {})
   }, [])
 
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, loading])
+
+  const sendPrompt = async (text) => {
+    const q = text.trim()
+    if (!q || loading) return
+    setInput('')
+    setMessages(prev => [...prev, { role: 'user', text: q, type: 'text' }])
+    setLoading(true)
+    try {
+      const r = await rag.query(q, simplify)
+      const { answer, sources } = r.data
+      let responseText = answer
+      if (sources?.length > 0) {
+        responseText += `\n\n📄 Источники: ${sources.join(', ')}`
+      }
+      setMessages(prev => [...prev, { role: 'assistant', text: responseText, type: 'text' }])
+    } catch (e) {
+      setMessages(prev => [...prev, {
+        role: 'assistant',
+        text: 'Ошибка при обращении к базе знаний. Проверьте что документы проиндексированы.',
+        type: 'error'
+      }])
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleSendTextMode = () => {
+    // If user explicitly writes "создай задачу: ..." we could process it as voice text.
+    // For simplicity, directly send to RAG.
+    sendPrompt(input)
+  }
+
   const startRecording = async () => {
-    setError('')
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
       const mr = new MediaRecorder(stream)
@@ -71,7 +73,7 @@ function VoiceTasksTab() {
       mediaRef.current = mr
       setRecording(true)
     } catch (e) {
-      setError('Нет доступа к микрофону')
+      setMessages(prev => [...prev, { role: 'system', text: 'Нет доступа к микрофону', type: 'error' }])
     }
   }
 
@@ -81,368 +83,219 @@ function VoiceTasksTab() {
   }
 
   const processAudio = async (blob) => {
-    setProcessing(true)
-    setExtractedTasks([])
-    setTranscript('')
+    setLoading(true)
+    // Add dummy audio message
+    setMessages(prev => [...prev, { role: 'user', text: '🎤 Голосовое сообщение', type: 'audio' }])
     try {
       const fd = new FormData()
       fd.append('audio', blob, 'recording.webm')
-      // Backend /voice/transcribe auto-saves tasks to DB and returns them
       const r = await voice.transcribe(fd)
-      setTranscript(r.data.transcript || '')
-      setExtractedTasks(r.data.tasks || [])
-      if (r.data.tasks?.length) setSavedIds(r.data.tasks.map(t => t.id))
-    } catch (e) {
-      setError('Ошибка обработки аудио: ' + (e.response?.data?.detail || e.message))
-    } finally {
-      setProcessing(false)
-    }
-  }
-
-  const processText = async () => {
-    if (!textInput.trim()) return
-    setProcessing(true)
-    setExtractedTasks([])
-    setSavedIds([])
-    setError('')
-    try {
-      // Backend /voice/text auto-saves tasks to DB
-      const r = await voice.fromText(textInput.trim())
-      setExtractedTasks(r.data.tasks || [])
-      if (r.data.tasks?.length) setSavedIds(r.data.tasks.map(t => t.id))
-    } catch (e) {
-      setError('Ошибка: ' + (e.response?.data?.detail || e.message))
-    } finally {
-      setProcessing(false)
-    }
-  }
-
-  const saveAll = () => {
-    // Tasks are auto-saved by backend on transcribe/text endpoints
-    // This is a no-op kept for UI compatibility
-  }
-
-  const updateTask = (idx, field, value) => {
-    setExtractedTasks(prev => prev.map((t, i) => i === idx ? { ...t, [field]: value } : t))
-  }
-
-  return (
-    <div className="space-y-5">
-      {/* Record / Text input */}
-      <div className="card space-y-4">
-        <h2 className="font-semibold text-gray-800">Голосовые задачи директора</h2>
-        <p className="text-sm text-gray-500">
-          Продиктуйте задачи — AI разобьёт их по исполнителям и срокам автоматически.
-        </p>
-
-        {/* Voice button */}
-        <div className="flex items-center gap-3">
-          {!recording ? (
-            <button
-              onClick={startRecording}
-              disabled={processing}
-              className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-xl font-medium transition-colors disabled:opacity-50"
-            >
-              <Mic size={20} />
-              Начать запись
-            </button>
-          ) : (
-            <button
-              onClick={stopRecording}
-              className="flex items-center gap-2 bg-gray-800 text-white px-5 py-3 rounded-xl font-medium animate-pulse"
-            >
-              <StopCircle size={20} />
-              Остановить
-            </button>
-          )}
-
-          {processing && (
-            <div className="flex items-center gap-2 text-primary text-sm">
-              <Loader size={16} className="animate-spin" />
-              Обработка...
-            </div>
-          )}
-        </div>
-
-        {/* Text fallback */}
-        <div className="border-t border-gray-100 pt-3">
-          <p className="text-xs text-gray-400 mb-2">Или введите текст вручную:</p>
-          <div className="flex gap-2">
-            <textarea
-              value={textInput}
-              onChange={e => setTextInput(e.target.value)}
-              placeholder="Айгерим, подготовь актовый зал к хакатону. Назкен, закажи воду и бейджи до пятницы."
-              rows={2}
-              className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
-            />
-            <button
-              onClick={processText}
-              disabled={processing || !textInput.trim()}
-              className="btn-primary self-end text-sm flex items-center gap-1.5"
-            >
-              <Send size={14} />
-              Извлечь
-            </button>
-          </div>
-        </div>
-
-        {error && <p className="text-red-500 text-sm">{error}</p>}
-      </div>
-
-      {/* Transcript */}
-      {transcript && (
-        <div className="card">
-          <h3 className="text-sm font-medium text-gray-600 mb-2">Транскрипт:</h3>
-          <p className="text-sm text-gray-800 bg-gray-50 rounded-lg p-3">{transcript}</p>
-        </div>
-      )}
-
-      {/* Extracted tasks */}
-      {extractedTasks.length > 0 && (
-        <div className="card space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-gray-800">
-              Извлечено задач: {extractedTasks.length}
-            </h3>
-            {savedIds.length === 0 ? (
-              <button onClick={saveAll} className="btn-primary text-sm flex items-center gap-1.5">
-                <CheckCircle size={15} />
-                Сохранить все
-              </button>
-            ) : (
-              <span className="text-green-600 text-sm flex items-center gap-1.5">
-                <CheckCircle size={15} />
-                Сохранено {savedIds.length} задач
-              </span>
-            )}
-          </div>
-
-          <div className="space-y-3">
-            {extractedTasks.map((t, i) => (
-              <ExtractedTaskCard
-                key={i}
-                task={t}
-                index={i}
-                employees={empList}
-                saved={savedIds.length > 0}
-                onUpdate={updateTask}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-
-function ExtractedTaskCard({ task: t, index, employees: empList, saved, onUpdate }) {
-  const PRIORITY_COLORS = { urgent: 'border-red-400', high: 'border-yellow-400', normal: 'border-blue-300' }
-
-  return (
-    <div className={`border-l-4 ${PRIORITY_COLORS[t.priority] || 'border-gray-200'} pl-4 py-2`}>
-      <div className="grid grid-cols-2 gap-2 text-sm">
-        <div>
-          <label className="text-xs text-gray-400">Исполнитель</label>
-          {saved ? (
-            <p className="font-medium text-gray-800">{t.assignee_name || '—'}</p>
-          ) : (
-            <select
-              value={t.assignee_id || ''}
-              onChange={e => {
-                const emp = empList.find(em => em.id === parseInt(e.target.value))
-                onUpdate(index, 'assignee_id', e.target.value ? parseInt(e.target.value) : null)
-                if (emp) onUpdate(index, 'assignee_name', emp.full_name)
-              }}
-              className="w-full border border-gray-200 rounded px-2 py-1 text-xs focus:outline-none mt-0.5"
-            >
-              <option value="">{t.assignee_name || 'Не назначен'}</option>
-              {empList.map(e => (
-                <option key={e.id} value={e.id}>{e.full_name}</option>
-              ))}
-            </select>
-          )}
-        </div>
-        <div>
-          <label className="text-xs text-gray-400">Дедлайн</label>
-          <p className="text-gray-700">{t.deadline_text || t.deadline_date || 'Не указан'}</p>
-        </div>
-      </div>
-      <div className="mt-2">
-        <label className="text-xs text-gray-400">Задача</label>
-        {saved ? (
-          <p className="text-sm text-gray-800">{t.task_description}</p>
-        ) : (
-          <input
-            value={t.task_description || ''}
-            onChange={e => onUpdate(index, 'task_description', e.target.value)}
-            className="w-full border border-gray-200 rounded px-2 py-1 text-sm focus:outline-none mt-0.5"
-          />
-        )}
-      </div>
-      <div className="flex items-center gap-3 mt-1.5">
-        <select
-          value={t.priority || 'normal'}
-          disabled={saved}
-          onChange={e => onUpdate(index, 'priority', e.target.value)}
-          className="text-xs border border-gray-200 rounded px-2 py-0.5 focus:outline-none disabled:opacity-60"
-        >
-          <option value="normal">Обычный</option>
-          <option value="high">Высокий</option>
-          <option value="urgent">Срочно</option>
-        </select>
-        {t.assignee_id && (
-          <span className="text-xs text-green-600">ID найден: #{t.assignee_id}</span>
-        )}
-      </div>
-    </div>
-  )
-}
-
-// ─── RAG ─────────────────────────────────────────────────────────────────────
-
-function RAGTab() {
-  const [messages, setMessages] = useState([
-    {
-      role: 'assistant',
-      text: 'Здравствуйте! Я AI-ассистент по законодательству РК в сфере образования. Задайте вопрос по приказам МОН РК №500, МЗ РК №76, №110 или №130.',
-    }
-  ])
-  const [input, setInput] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [simplify, setSimplify] = useState(false)
-  const bottomRef = useRef(null)
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages])
-
-  const send = async () => {
-    const q = input.trim()
-    if (!q || loading) return
-    setInput('')
-    setMessages(prev => [...prev, { role: 'user', text: q }])
-    setLoading(true)
-    try {
-      const r = await rag.query(q, simplify)
-      const { answer, sources, context_used } = r.data
-      let text = answer
-      if (sources?.length > 0) {
-        text += `\n\n📄 Источники: ${sources.join(', ')}`
-      }
-      setMessages(prev => [...prev, { role: 'assistant', text }])
+      
+      const transcript = r.data.transcript || 'Распознанный текст отсутствует'
+      const tasks = r.data.tasks || []
+      
+      setMessages(prev => [...prev, { 
+        role: 'assistant', 
+        text: `Транскрипт: "${transcript}"\n\nЯ извлек следующие задачи:`, 
+        type: 'tasks',
+        tasks: tasks
+      }])
     } catch (e) {
       setMessages(prev => [...prev, {
-        role: 'assistant',
-        text: 'Ошибка при обращении к базе знаний. Проверьте что RAG-сервис запущен и документы проиндексированы.'
+        role: 'system',
+        text: 'Ошибка обработки аудио: ' + (e.response?.data?.detail || e.message),
+        type: 'error'
       }])
     } finally {
       setLoading(false)
     }
   }
 
-  const QUICK = [
-    'Что говорит приказ №130 о рабочем времени учителя?',
-    'Нормы санитарных требований к классам (Приказ №76)',
-    'Сколько часов в неделю по алгебре в 9 классе?',
-    'Требования к расписанию уроков по СанПиН',
+  const updateTask = (msgIndex, taskIndex, field, value) => {
+    setMessages(prev => prev.map((m, i) => {
+      if (i === msgIndex && m.type === 'tasks') {
+        const newTasks = [...m.tasks]
+        newTasks[taskIndex] = { ...newTasks[taskIndex], [field]: value }
+        return { ...m, tasks: newTasks }
+      }
+      return m
+    }))
+  }
+
+  const quickActions = [
+    { title: 'Последние приказы МОН', icon: 'description', query: 'Каковы последние изменения в приказах МОН РК?' },
+    { title: 'Санитарные нормы', icon: 'health_and_safety', query: 'Требования к расписанию уроков по СанПиН' },
+    { title: 'Рабочее время', icon: 'schedule', query: 'Что говорит приказ №130 о рабочем времени учителя?' },
+    { title: 'Требования МОН', icon: 'summarize', query: 'Последние требования по успеваемости и оценкам' }
   ]
 
-  return (
-    <div className="space-y-4">
-      <div className="card flex flex-col h-[420px]">
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto space-y-3 mb-3">
-          {messages.map((m, i) => (
-            <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[85%] rounded-xl px-4 py-3 text-sm whitespace-pre-wrap ${
-                m.role === 'user'
-                  ? 'bg-primary text-white'
-                  : 'bg-gray-100 text-gray-800'
-              }`}>
-                {m.text}
-              </div>
-            </div>
-          ))}
-          {loading && (
-            <div className="flex justify-start">
-              <div className="bg-gray-100 rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-gray-500">
-                <Loader size={14} className="animate-spin" />
-                Поиск по документам...
-              </div>
-            </div>
-          )}
-          <div ref={bottomRef} />
-        </div>
-
-        {/* Input */}
-        <div className="flex items-center gap-2 border-t border-gray-100 pt-3">
-          <label className="flex items-center gap-1.5 text-xs text-gray-500 shrink-0">
-            <input
-              type="checkbox"
-              checked={simplify}
-              onChange={e => setSimplify(e.target.checked)}
-              className="rounded"
-            />
-            Упрощённо
-          </label>
-          <input
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && !e.shiftKey && send()}
-            placeholder="Задайте вопрос по законодательству..."
-            className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
-          />
-          <button
-            onClick={send}
-            disabled={loading || !input.trim()}
-            className="btn-primary text-sm p-2.5"
-          >
-            <Send size={15} />
-          </button>
-        </div>
-      </div>
-
-      {/* Quick questions */}
-      <div>
-        <p className="text-xs text-gray-400 mb-2">Быстрые вопросы:</p>
-        <div className="flex flex-wrap gap-2">
-          {QUICK.map(q => (
-            <button
-              key={q}
-              onClick={() => { setInput(q); }}
-              className="text-xs bg-gray-100 hover:bg-gray-200 text-gray-600 px-3 py-1.5 rounded-full transition-colors"
-            >
-              {q}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <IndexButton />
-    </div>
-  )
-}
-
-function IndexButton() {
-  const [indexing, setIndexing] = useState(false)
-  const [done, setDone] = useState(false)
-
-  const index = async () => {
-    setIndexing(true)
-    setDone(false)
+  const indexRag = async () => {
+    setLoading(true)
     await rag.index().catch(() => {})
-    setIndexing(false)
-    setDone(true)
+    setMessages(prev => [...prev, { role: 'system', text: 'Справка: Документы успешно проиндексированы.', type: 'system' }])
+    setLoading(false)
   }
 
   return (
-    <button
-      onClick={index}
-      disabled={indexing}
-      className="btn-secondary text-sm flex items-center gap-1.5"
-    >
-      <BookOpen size={15} />
-      {indexing ? 'Индексация...' : done ? '✅ Проиндексировано' : 'Переиндексировать документы'}
-    </button>
+    <div className="flex flex-col h-[calc(100vh-100px)] lg:h-[calc(100vh-120px)] relative">
+      <div className="flex-1 overflow-y-auto w-full pb-32">
+        {/* Quick Actions */}
+        <div className="max-w-4xl mx-auto w-full mb-8 pt-4">
+          <div className="flex justify-between items-center mb-4">
+             <span className="text-xs font-bold uppercase tracking-widest text-on-surface-variant block">Быстрые действия</span>
+             <button onClick={indexRag} disabled={loading} className="text-xs bg-surface-container hover:bg-outline-variant/20 px-3 py-1.5 rounded-lg text-primary font-medium transition-colors disabled:opacity-50 flex items-center">
+               <span className="material-symbols-outlined text-[14px] mr-1" data-icon="sync">sync</span> Обновить базу знаний
+             </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {quickActions.map(action => (
+              <button 
+                key={action.title}
+                onClick={() => sendPrompt(action.query)}
+                className="bg-surface-container-lowest border border-outline-variant/15 p-4 rounded-xl text-left hover:bg-surface-container-low transition-colors group flex flex-col justify-between h-24 shadow-[0_8px_24px_-12px_rgba(5,52,92,0.04)]"
+              >
+                <span className="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon={action.icon}>{action.icon}</span>
+                <span className="text-sm font-semibold text-on-surface leading-tight">{action.title}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Chat History */}
+        <div className="max-w-4xl mx-auto w-full space-y-6 px-2">
+          {messages.map((m, mIdx) => (
+            <div key={mIdx} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+              {m.role === 'user' ? (
+                <div className="bg-surface-container-lowest border border-outline-variant/15 p-5 rounded-2xl rounded-tr-sm max-w-2xl shadow-[0_4px_12px_-4px_rgba(5,52,92,0.04)]">
+                  {m.type === 'audio' ? (
+                    <div className="flex items-center space-x-3 mb-2 pb-2 border-b border-outline-variant/15">
+                      <span className="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-full" data-icon="mic">mic</span>
+                      <div className="w-full h-1 bg-surface-container-high rounded-full overflow-hidden flex space-x-1 min-w-[100px]">
+                        <div className="h-full bg-primary w-2/5 rounded-full"></div>
+                        <div className="h-full bg-primary/60 w-1/5 rounded-full"></div>
+                      </div>
+                    </div>
+                  ) : null}
+                  <p className={`text-on-surface text-sm leading-relaxed ${m.type === 'audio' ? 'italic' : ''} whitespace-pre-wrap`}>{m.text}</p>
+                </div>
+              ) : (
+                <div className="flex space-x-4 max-w-3xl w-full">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm ${m.type === 'error' || m.type === 'system' ? 'bg-surface-container' : 'bg-gradient-to-br from-primary to-primary-container'}`}>
+                    <span className={`material-symbols-outlined text-xl ${m.type === 'error' || m.type === 'system' ? 'text-on-surface-variant' : 'text-on-primary'}`} data-icon={m.type === 'error' ? 'error' : m.type === 'system' ? 'info' : 'auto_awesome'}>
+                      {m.type === 'error' ? 'error' : m.type === 'system' ? 'info' : 'auto_awesome'}
+                    </span>
+                  </div>
+                  <div className="space-y-4 pt-1 w-full">
+                    {m.type === 'tasks' ? (
+                      <div className="bg-tertiary-container p-6 rounded-2xl rounded-tl-sm shadow-[0_4px_24px_-12px_rgba(5,52,92,0.04)]">
+                        <div className="flex items-center space-x-2 mb-4 text-on-tertiary-container">
+                          <span className="material-symbols-outlined" data-icon="assignment">assignment</span>
+                          <h3 className="text-sm font-bold tracking-tight">Извлеченные задачи ({m.tasks.length})</h3>
+                        </div>
+                        <p className="text-xs text-on-tertiary-container/80 italic mb-4">{m.text}</p>
+                        <div className="space-y-3">
+                          {m.tasks.map((t, tIdx) => (
+                            <div key={tIdx} className="bg-surface-container-lowest/90 p-4 rounded-xl border border-tertiary-dim/10 shadow-sm">
+                              <p className="text-sm font-semibold text-on-surface mb-2">{t.task_description}</p>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                  <label className="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Исполнитель</label>
+                                  <select
+                                    value={t.assignee_id || ''}
+                                    onChange={e => {
+                                      const emp = empList.find(em => em.id === parseInt(e.target.value))
+                                      updateTask(mIdx, tIdx, 'assignee_id', e.target.value ? parseInt(e.target.value) : null)
+                                      if (emp) updateTask(mIdx, tIdx, 'assignee_name', emp.full_name)
+                                    }}
+                                    className="w-full bg-surface border border-outline-variant/30 rounded px-2 py-1 text-xs focus:outline-none focus:border-primary block mt-1"
+                                  >
+                                    <option value="">{t.assignee_name || 'Не назначен'}</option>
+                                    {empList.map(e => (
+                                      <option key={e.id} value={e.id}>{e.full_name}</option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Срок</label>
+                                  <p className="text-xs text-on-surface font-medium bg-surface px-2 py-1.5 rounded border border-outline-variant/10 mt-1">{t.deadline_text || t.deadline_date || 'Не указан'}</p>
+                                </div>
+                              </div>
+                              <div className="flex justify-end pt-2 border-t border-outline-variant/10">
+                                <span className="text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold">Авто-сохранено</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className={`p-5 rounded-2xl rounded-tl-sm text-sm leading-relaxed shadow-[0_4px_24px_-12px_rgba(5,52,92,0.04)] whitespace-pre-wrap ${m.type === 'error' ? 'bg-error-container/10 text-error-dim border border-error-container/30' : m.type === 'system' ? 'bg-surface-container-low text-on-surface border border-outline-variant/20' : 'bg-surface-container-low text-on-surface'}`}>
+                        {m.text}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+          
+          {loading && (
+             <div className="flex justify-start">
+               <div className="flex space-x-4 max-w-3xl">
+                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shadow-sm">
+                   <span className="material-symbols-outlined text-on-primary text-xl animate-spin" data-icon="sync">sync</span>
+                 </div>
+                 <div className="bg-surface-container-low p-5 rounded-2xl rounded-tl-sm text-sm text-on-surface-variant italic flex items-center shadow-sm">
+                   Обработка...
+                 </div>
+               </div>
+             </div>
+          )}
+          <div ref={bottomRef} className="h-4" />
+        </div>
+      </div>
+
+      {/* Input Area (Sticky Bottom) */}
+      <div className="absolute bottom-4 left-0 right-0 z-30 px-4 pointer-events-none">
+        <div className="max-w-4xl mx-auto w-full pointer-events-auto">
+          <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-[0_12px_32px_-16px_rgba(5,52,92,0.08)] flex items-end p-2 focus-within:border-primary transition-colors">
+            
+            <textarea 
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), handleSendTextMode())}
+              className="w-full bg-transparent border-none focus:ring-0 resize-none py-3 px-4 text-sm text-on-surface placeholder-on-surface-variant/50 max-h-32" 
+              placeholder="Спросите AI-Завуча или продиктуйте задачу..." 
+              rows="1" 
+              style={{ minHeight: '48px' }}
+            />
+            
+            <div className="flex space-x-2 p-1 pl-2">
+              <label className="flex items-center text-[10px] text-on-surface-variant mr-2 cursor-pointer font-medium tracking-wide">
+                <input type="checkbox" checked={simplify} onChange={e => setSimplify(e.target.checked)} className="mr-1 rounded w-3 h-3 border-outline-variant/50 text-primary focus:ring-0"/> Упростить
+              </label>
+
+              <button 
+                 onClick={recording ? stopRecording : startRecording}
+                 className={`p-3 rounded-xl transition-colors group relative flex items-center justify-center ${recording ? 'bg-error text-white animate-pulse' : 'bg-surface-container-low text-primary hover:bg-surface-container-high'}`}
+              >
+                <span className="material-symbols-outlined shrink-0" data-icon={recording ? "stop" : "mic"}>{recording ? "stop" : "mic"}</span>
+              </button>
+
+              <button 
+                onClick={handleSendTextMode}
+                disabled={loading || !input.trim()}
+                className="p-3 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl shadow-sm hover:shadow-md transition-all disabled:opacity-50 disabled:shadow-none flex items-center justify-center shrink-0"
+              >
+                <span className="material-symbols-outlined" data-icon="send">send</span>
+              </button>
+            </div>
+          </div>
+          
+          <div className="text-center mt-3 mb-2">
+            <p className="text-[10px] text-on-surface-variant/70 font-medium">ИИ может выдавать неточную информацию. Проверяйте критические данные.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
